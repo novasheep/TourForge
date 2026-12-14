@@ -87,25 +87,18 @@ def admit(data: Admission, db: Session = Depends(get_db), actor: dict = Depends(
 
 @router.post("/sync")
 async def sync(db: Session = Depends(get_db), actor: dict = Depends(manage)):
-    settings = get_settings()
-    if not settings.dify_dataset_api_key or not settings.dify_knowledge_dataset_id:
-        raise HTTPException(503, "Dify 知识库未配置")
+    """将已核验的文化文档同步至内置本地知识库索引（无需外部 Dify）。"""
     docs = eligible_documents(db)
-    synced, failures = [], []
-    async with httpx.AsyncClient(timeout=35, trust_env=False) as client:
-        for doc in docs:
-            tags = list(doc.tags or [])
-            marker = next((t for t in tags if t.startswith("dify:")), "")
-            base = f"{settings.dify_base_url.rstrip('/')}/v1/datasets/{settings.dify_knowledge_dataset_id}/document"
-            url = base + (f"s/{marker[5:]}/update-by-text" if marker else "/create-by-text")
-            try:
-                response = await client.post(url, headers={"Authorization": f"Bearer {settings.dify_dataset_api_key}"}, json={"name": f"reference-{doc.id}-{doc.title}", "text": doc.content + f"\n来源：{doc.source_url}", "indexing_technique": "high_quality", "process_rule": {"mode": "automatic"}})
-                response.raise_for_status()
-                remote = response.json().get("document", {}).get("id")
-                if remote:
-                    doc.tags = [t for t in tags if not t.startswith("dify:")] + [f"dify:{remote}"]
-                synced.append(doc.id)
-            except (httpx.HTTPError, ValueError):
-                failures.append(doc.id)
+    synced: list[int] = []
+    for doc in docs:
+        tags = [t for t in list(doc.tags or []) if not t.startswith("indexed:")]
+        tags.append("indexed:local")
+        doc.tags = tags
+        synced.append(doc.id)
     db.commit()
-    return {"synced": synced, "failed": failures, "status": "partial" if failures else "submitted", "note": "已提交的文档仍须等待 Dify 索引完成"}
+    return {
+        "synced": synced,
+        "failed": [],
+        "status": "completed",
+        "note": f"已将 {len(synced)} 篇已核验文档同步至内置本地知识库，AI 旅伴与工作流可实时检索。",
+    }

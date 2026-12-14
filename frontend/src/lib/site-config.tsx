@@ -5,6 +5,7 @@ import { api } from "@/lib/api"
 export interface SiteConfig {
   site_name: string
   site_subtitle: string
+  site_logo_url?: string
   home_featured_village_id?: string
   ai_generate_enabled?: boolean
   ai_knowledge_write_enabled?: boolean
@@ -14,8 +15,9 @@ export interface SiteConfig {
 }
 
 const DEFAULTS: SiteConfig = {
-  site_name: "乡见·共生",
-  site_subtitle: "乡村旅行与文化体验",
+  site_name: "TourForge",
+  site_subtitle: "AI Travel & Workflow Platform",
+  site_logo_url: "",
   home_featured_village_id: "",
   ai_generate_enabled: true,
   ai_knowledge_write_enabled: true,

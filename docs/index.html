@@ -246,6 +246,35 @@
         color: var(--text);
         border-radius: 0 6px 6px 0;
       }
+      .sidebar-toggle {
+        position: fixed;
+        left: 14px;
+        bottom: 14px;
+        z-index: 30;
+        width: 34px;
+        height: 34px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--theme);
+        cursor: pointer;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      body.sidebar-collapsed aside { display: none; }
+      .hero { text-align: center; padding: 12px 0 24px; }
+      .hero-title { display: inline-flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 800; color: var(--text-strong); }
+      .hero-tagline { color: var(--muted); font-size: 14px; margin: 10px 0 16px; }
+      .hero-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+      .hero-callout { text-align: left; padding: 12px 16px; border-left: 3px solid var(--theme); background: var(--theme-soft); border-radius: 0 6px 6px 0; font-size: 14px; margin: 0 0 28px; }
+      .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 16px 0 32px; }
+      .doc-card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: var(--bg); transition: border-color 0.15s, transform 0.15s; cursor: pointer; text-align: left; }
+      .doc-card:hover { border-color: var(--theme); transform: translateY(-2px); }
+      .doc-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--text-strong); }
+      .doc-card p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+      .doc-card span { font-size: 12.5px; color: var(--theme); font-weight: 600; }
       @media (max-width: 820px) {
         body { flex-direction: column; }
         aside { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
@@ -265,6 +294,7 @@
       </div>
       <nav id="nav"></nav>
     </aside>
+    <button id="sidebar-toggle" class="sidebar-toggle" type="button" title="Toggle sidebar">☰</button>
 
     <div class="page-wrap">
       <a class="github-corner" href="https://github.com/novasheep/TourForge" target="_blank" rel="noopener" aria-label="View source on GitHub">
@@ -290,6 +320,10 @@
       const SECTIONS = {
         en: [
           {
+            group: "",
+            items: [{ file: "HOME", title: "Home" }],
+          },
+          {
             group: "Getting Started",
             items: [
               { file: "01-quick-start.md", title: "Quick Start" },
@@ -312,6 +346,10 @@
           },
         ],
         zh: [
+          {
+            group: "",
+            items: [{ file: "HOME", title: "首页" }],
+          },
           {
             group: "快速开始",
             items: [
@@ -343,8 +381,45 @@
       }
 
       let lang = detectLang();
-      let activeFile = "01-quick-start.md";
+      let activeFile = "HOME";
       let searchQuery = "";
+
+      function renderHome() {
+        const isZh = lang === "zh";
+        const cards = isZh
+          ? [
+              { file: "01-quick-start.md", t: "五分钟上手", d: "Docker Compose 一键部署或本地源码快速运行。", l: "立即开始 ›" },
+              { file: "03-workflow-studio.md", t: "AI 工作流编排", d: "内置可视化 DAG 引擎，零外部 Dify 依赖。", l: "查看设计 ›" },
+              { file: "04-api-keys-security.md", t: "密钥加密与安全", d: "界面在线配置 API Key，加密落库与审计留痕。", l: "安全机制 ›" },
+              { file: "05-development.md", t: "二次开发指南", d: "轻松扩展自定义工作流节点与国际化词条。", l: "开发文档 ›" },
+            ]
+          : [
+              { file: "01-quick-start.md", t: "Quick Start", d: "Run with Docker Compose or local dev server in minutes.", l: "Get started ›" },
+              { file: "03-workflow-studio.md", t: "AI Workflow Studio", d: "Built-in visual DAG engine with zero Dify dependency.", l: "Explore ›" },
+              { file: "04-api-keys-security.md", t: "API Keys & Security", d: "Encrypted runtime secret center with masked UI & audit logs.", l: "Read more ›" },
+              { file: "05-development.md", t: "Secondary Dev", d: "Extend custom workflow nodes, models, and i18n cleanly.", l: "Dev guide ›" },
+            ];
+        return `
+          <div class="hero">
+            <div class="hero-title"><span class="brand-logo" style="width:40px;height:40px;font-size:18px;">TF</span> TourForge</div>
+            <div class="hero-tagline">${isZh ? "轻量级开源 AI 文旅规划与可视化工作流平台" : "Lightweight Open-Source AI Travel & Visual Workflow Studio"}</div>
+            <div class="hero-badges">
+              <img src="https://img.shields.io/github/stars/novasheep/TourForge?style=flat-square&color=42b983" alt="stars" />
+              <img src="https://img.shields.io/github/last-commit/novasheep/TourForge?style=flat-square&color=3b82f6" alt="last commit" />
+              <img src="https://img.shields.io/badge/License-Apache_2.0-42b983?style=flat-square" alt="license" />
+            </div>
+            <div class="hero-callout">${
+              isZh
+                ? "TourForge 内置原生 DAG 工作流引擎、本地文化知识库检索与加密 API 密钥配置中心，开箱即用，易于二次开发。"
+                : "TourForge ships with a native DAG workflow engine, local knowledge RAG, and an encrypted API key config center — lightweight and built for secondary development."
+            }</div>
+          </div>
+          <h2>${isZh ? "从这里开始" : "Start Here"}</h2>
+          <div class="card-grid">
+            ${cards.map((c) => `<div class="doc-card" data-file="${c.file}"><h4>${c.t}</h4><p>${c.d}</p><span>${c.l}</span></div>`).join("")}
+          </div>
+        `;
+      }
 
       function enhanceCodeBlocks() {
         document.querySelectorAll("#content pre").forEach((pre) => {
@@ -381,10 +456,12 @@
         SECTIONS[lang].forEach((sec) => {
           const items = sec.items.filter((it) => !q || it.title.toLowerCase().includes(q) || sec.group.toLowerCase().includes(q));
           if (!items.length) return;
-          const g = document.createElement("div");
-          g.className = "nav-group";
-          g.textContent = sec.group;
-          navEl.appendChild(g);
+          if (sec.group) {
+            const g = document.createElement("div");
+            g.className = "nav-group";
+            g.textContent = sec.group;
+            navEl.appendChild(g);
+          }
           items.forEach((item) => {
             const a = document.createElement("a");
             a.className = "nav-item" + (item.file === activeFile ? " active" : "");
@@ -405,6 +482,18 @@
         renderNav();
         const contentEl = document.getElementById("content");
         const metaEl = document.getElementById("meta-bar");
+        if (activeFile === "HOME") {
+          metaEl.textContent = "";
+          contentEl.innerHTML = renderHome();
+          contentEl.querySelectorAll(".doc-card").forEach((el) => {
+            el.onclick = () => {
+              activeFile = el.getAttribute("data-file");
+              location.hash = `#/${lang}/${activeFile}`;
+              loadDoc();
+            };
+          });
+          return;
+        }
         try {
           const res = await fetch(`./${lang}/${activeFile}`);
           if (!res.ok) throw new Error("Not found");
@@ -430,6 +519,9 @@
       document.getElementById("theme-btn").onclick = () => {
         document.documentElement.classList.toggle("dark");
         localStorage.setItem("tourforge_docs_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+      };
+      document.getElementById("sidebar-toggle").onclick = () => {
+        document.body.classList.toggle("sidebar-collapsed");
       };
       document.getElementById("search-input").oninput = (e) => {
         searchQuery = e.target.value;

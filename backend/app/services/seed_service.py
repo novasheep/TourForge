@@ -811,8 +811,9 @@ MERCHANT_MENU_SEED = [
 
 # 可在管理端编辑并持久化到数据库的系统设置项（key, 默认值, 中文标签, 分组）
 SETTING_SEED = [
-    ("site_name", "乡见·共生", "平台名称", "basic"),
-    ("site_subtitle", "乡村旅行与文化体验", "平台副标题", "basic"),
+    ("site_name", "TourForge", "平台名称（全站同步）", "basic"),
+    ("site_subtitle", "AI 智能文旅与可视化工作流平台", "平台副标题", "basic"),
+    ("site_logo_url", "", "平台 Logo 图片 URL（留空使用默认图标）", "basic"),
     ("contact_email", "", "联系邮箱", "basic"),
     ("contact_phone", "", "联系电话", "basic"),
     ("service_agreement", "", "服务说明", "basic"),
