@@ -6,7 +6,7 @@ from sqlalchemy.dialects.mysql import LONGTEXT
 
 from app.core.database import Base
 
-BIGINT_ID = BigInteger().with_variant(Integer, "sqlite")
+BIGINT_ID = Integer
 
 
 class Village(Base):
