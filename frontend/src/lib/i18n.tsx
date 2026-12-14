@@ -306,7 +306,142 @@ const ZH_TO_EN: Record<string, string> = {
   "搜索行程标题或目的地…": "Search itineraries or destinations...",
   "搜索文档…": "Search documents...",
   "搜索村名、地区或文化标签": "Search destinations, regions, or tags...",
+  // Community
+  "浏览旅行者公开的图文游记与路线。私人行程默认不公开，发布由你自己决定。": "Browse public travel stories and routes. Private trips stay private unless you publish them.",
+  "先规划一段行程": "Plan a Trip First",
+  "搜索攻略、目的地或作者": "Search guides, destinations, or authors...",
+  "没有找到匹配的攻略": "No Matching Guides Found",
+  "社区还在陆续收录内容，先去发现乡野或让 AI 帮你规划一段旅程。": "Community guides are growing. Explore destinations or let AI plan your trip.",
+  "让 AI 帮我规划": "Plan with AI",
+  // My Shares / Comments / Assets
+  "去社区看看": "Browse Community",
+  "还没有分享到社区的攻略": "No Shared Guides Yet",
+  "打开任意一条行程，点击「分享到社区」即可发布，之后在这里统一管理。": "Open any itinerary and click Share to Community to publish and manage it here.",
+  "去我的行程": "Go to My Itineraries",
+  "还没有发表过评论": "No Comments Yet",
+  "浏览旅行社区时，可以对感兴趣的攻略发表评论。": "Leave comments on guides while browsing the Travel Community.",
+  "去旅行社区": "Visit Community",
+  "管理你上传的图片资源，可在编写攻略、上传封面时选择复用。": "Manage your uploaded images and reuse them in guides and covers.",
+  "管理管理员上传的图片资源，支持预览、删除与列表/网格切换。": "Manage uploaded media assets with preview, delete, and grid/list views.",
+  "上传图片": "Upload Image",
+  "还没有上传任何资源": "No Media Assets Yet",
+  "点击「上传图片」，或在编辑内容时上传的图片都会出现在这里。": "Click Upload Image, or upload while editing content to see assets here.",
+  // Dashboard & Analytics
+  "已绑定的经营主体": "Bound merchant accounts",
+  "核心指标": "Key Metrics",
+  "收起指标": "Collapse",
+  "展开指标": "Expand",
+  "村落数": "Destinations",
+  "资源数": "Resources",
+  "已核验资源": "Verified",
+  "待核验资源": "Pending Review",
+  "经营主体": "Merchants",
+  "平台用户": "Users",
+  "累计行程": "Itineraries",
+  "地图生成成功率": "Map Success Rate",
+  "省份分布（中国地图）": "Regional Distribution",
+  "已收录村落按省份数量分档着色，颜色越深收录越多": "Shaded by number of indexed destinations per province",
+  "热门目的地": "Top Destinations",
+  "暂无收藏数据": "No favorites data yet",
+  // Resource Manager & Modal
+  "统一管理村落、景区与其在地文旅资源": "Manage destinations, landmarks, and local resources",
+  "村落与景区": "Destinations",
+  "全部文旅资源": "All Resources",
+  "搜索村落、景区、资源...": "Search destinations or resources...",
+  "卡片": "Cards",
+  "表格": "Table",
+  "新建村落/景区": "New Destination",
+  "名称": "Name",
+  "省份": "Province",
+  "城市": "City",
+  "区县": "District",
+  "乡镇": "Town / Area",
+  "简介（支持 Markdown）": "Description (Markdown supported)",
+  "村落简介，支持 Markdown": "Destination description (Markdown supported)",
+  "封面图片": "Cover Image",
+  "点击上传图片": "Click to upload image",
+  // Algorithm Lab
+  "核心算法对比实验": "Core Algorithm Comparison Lab",
+  "使用同一候选资源集合运行算法，指标来自后端真实计算；没有路线规划数据时不会伪造交通曲线。": "Run algorithms on the same candidate set with real backend metrics.",
+  "实验配置": "Experiment Setup",
+  "候选集来自当前 MySQL 资源和容量状态。": "Candidates are loaded from live database resources and capacity.",
+  "测试场景": "Test Scenario",
+  "使用当前 MySQL 中已启用资源、开放状态与容量数据，不修改真实行程或资源。": "Uses active DB resources & capacity without modifying production data.",
+  "人数": "Travelers",
+  "预算": "Budget",
+  "出行日期": "Travel Date",
+  "偏好关键词": "Preference Keywords",
+  "对比算法": "Algorithms to Compare",
+  "调用高德 Web 服务计算真实路段耗时": "Use Amap Web API for real leg transit times",
+  "运行实验": "Run Experiment",
+  "运行参赛演示": "Run Benchmark Demo",
+  "运行动态重规划": "Run Dynamic Re-planning",
+  "高德实时 POI 查询": "Amap Live POI Lookup",
+  "结果直接来自高德 Web 服务，并保留查询时间、POI ID 和坐标。该接口不提供价格、营业状态或接待容量核验。": "Live results from Amap Web API with POI ID and coordinates.",
+  "关键词": "Keyword",
+  "城市或行政区（可选）": "City / District (optional)",
+  "实时查询": "Search Live",
+  "数据质量与约束强度": "Data Quality & Constraints",
+  "用于判断当前候选集是否足够支撑真实路线、容量和时间窗约束。": "Assesses whether candidates support routing, capacity, and time-window constraints.",
+  "坐标预检": "Check Coords",
+  "回填坐标": "Backfill Coords",
+  "结构化时间": "Parse Hours",
+  "坐标覆盖": "Coord Coverage",
+  "核验覆盖": "Verified Rate",
+  "开放状态": "Open Status",
+  "容量配置": "Capacity",
+  "场次配置": "Time Slots",
+  "开放时间": "Opening Hours",
+  "路线可用": "Routes Ready",
+  "问题资源": "Issues",
+  "资源": "Resource",
+  "类型": "Type",
+  "问题": "Issue",
+  "缺少坐标": "Missing Coords",
+  "手作体验": "Craft",
+  "自然风光": "Nature",
+  "乡村消费": "Local Dining",
+  "住宿": "Lodging",
+  "文化体验": "Culture",
+  // System Settings & Secrets
+  "为全平台景点生成或扩写介绍文案，参考各景点已有内容，不含村落简介。": "Generate or expand spot descriptions across all destinations.",
+  "大模型服务（OpenAI 兼容 / DeepSeek）": "LLM Provider (OpenAI-Compatible / DeepSeek)",
+  "驱动 AI 旅伴、内置工作流引擎与智能规划": "Powers AI Companion, Workflow Engine & Planning",
+  "DeepSeek / OpenAI 兼容 API Key": "DeepSeek / OpenAI-Compatible API Key",
+  "LLM 接口地址 (Base URL)": "LLM Base URL",
+  "默认对话模型": "Default Chat Model",
+  "讯飞星火 Spark Lite（可选）": "iFlytek Spark Lite (Optional)",
+  "用于景点简介与短文本快速生成": "Fast short-text generation for spot descriptions",
+  "高德地图与 MCP 专属地图": "Amap & MCP Travel Maps",
+  "用于地理编码、路径规划、天气查询与站内地图": "Geocoding, routing, weather & in-app interactive maps",
+  "对象存储（MinIO）": "Object Storage (MinIO)",
+  "留空时自动回退到本地目录存储": "Automatically falls back to local disk when blank",
+  "未配置": "Not Set",
+  "在线加密": "Encrypted",
+  // Audit Logs
+  "记录数据修改、删除、核验与权限变更等关键操作（保留最近 100 条）": "Tracks key mutations, deletions, reviews, and permission changes (latest 100).",
+  "按操作筛选...": "Filter by action...",
+  "时间": "Time",
+  "操作者": "Actor",
+  "对象": "Target",
+  "详情": "Details",
+  "暂无操作日志": "No audit logs yet",
 }
+
+const REGEX_ZH_TO_EN: [RegExp, (...args: string[]) => string][] = [
+  [/^第\s*(\d+)\s*\/\s*(\d+)\s*页\s*·\s*共\s*(\d+)\s*条$/, (_, a, b, c) => `Page ${a} / ${b} · ${c} items`],
+  [/^共\s*(\d+)\s*条行程$/, (_, n) => `${n} itineraries`],
+  [/^共\s*(\d+)\s*条评论\s*·\s*可跳转原帖或删除$/, (_, n) => `${n} comments · Jump to post or delete`],
+  [/^共\s*(\d+)\s*条\s*·\s*已发布\s*(\d+)\s*条\s*·\s*获赞\s*(\d+)\s*·\s*收藏\s*(\d+)$/, (_, a, b, c, d) => `${a} total · ${b} published · ${c} likes · ${d} saved`],
+  [/^共\s*(\d+)\s*个资源.*$/, (_, n) => `${n} assets · Object Storage`],
+  [/^其中已核验\s*(\d+)\s*项$/, (_, n) => `${n} verified`],
+  [/^累计\s*(\d+)\s*条咨询$/, (_, n) => `${n} total inquiries`],
+  [/^覆盖\s*(\d+)\s*个\s*AI\s*会话$/, (_, n) => `${n} AI sessions`],
+  [/^(\d+)\s*天$/, (_, n) => `${n} day${n === "1" ? "" : "s"}`],
+  [/^字数:\s*(\d+)$/, (_, n) => `Chars: ${n}`],
+  [/^图库图片（轮播）\((\d+\/\d+)\)$/, (_, n) => `Gallery Images (${n})`],
+  [/^按收藏数排序的村落\s*Top\s*(\d+)$/, (_, n) => `Top ${n} by favorites`],
+]
 
 const origTextMap = new WeakMap<Text, string>()
 const origAttrMap = new WeakMap<Element, Record<string, string>>()
@@ -325,9 +460,19 @@ function applyDomLocale(locale: Locale) {
       if (locale === "en") {
         const raw = textNode.nodeValue || ""
         const trimmed = raw.trim()
-        if (trimmed && ZH_TO_EN[trimmed]) {
+        let translated = trimmed ? ZH_TO_EN[trimmed] : undefined
+        if (!translated && trimmed) {
+          for (const [re, fn] of REGEX_ZH_TO_EN) {
+            const m = trimmed.match(re)
+            if (m) {
+              translated = fn(...m)
+              break
+            }
+          }
+        }
+        if (translated) {
           if (!origTextMap.has(textNode)) origTextMap.set(textNode, raw)
-          textNode.nodeValue = raw.replace(trimmed, ZH_TO_EN[trimmed])
+          textNode.nodeValue = raw.replace(trimmed, translated)
         }
       } else {
         const orig = origTextMap.get(textNode)
