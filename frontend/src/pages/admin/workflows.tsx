@@ -117,6 +117,25 @@ const NODE_META: Record<string, { label: string; color: string; icon: any; outpu
   },
 }
 
+function toDisplayTemplate(raw: string, nodes: Node[]): string {
+  return (raw || "").replace(/\{\{\s*([a-zA-Z0-9_-]+)\.([a-zA-Z0-9_-]+)\s*\}\}/g, (_, nid, field) => {
+    const n = nodes.find((x) => x.id === nid)
+    const label = n ? String((n.data as any)?.label || NODE_META[String(n.type || "")]?.label || nid) : nid
+    return `「${label} / ${field}」`
+  })
+}
+
+function toRawTemplate(display: string, nodes: Node[]): string {
+  return (display || "").replace(/「([^「」/]+)\s*\/\s*([a-zA-Z0-9_-]+)」/g, (full, label, field) => {
+    const trimmed = String(label).trim()
+    const n = nodes.find((x) => {
+      const l = String((x.data as any)?.label || NODE_META[String(x.type || "")]?.label || x.id)
+      return l === trimmed || x.id === trimmed
+    })
+    return n ? `{{${n.id}.${field}}}` : full
+  })
+}
+
 function VariablePicker({
   nodes,
   currentId,
@@ -534,9 +553,9 @@ export default function AdminWorkflows() {
                         onSelect={(tok) => updateSelectedData({ query: tok })}
                       />
                       <Input
-                        value={selectedData.query || "{{start.query}}"}
-                        onChange={(e) => updateSelectedData({ query: e.target.value })}
-                        className="h-8 font-mono text-xs"
+                        value={toDisplayTemplate(selectedData.query || "{{start.query}}", nodes)}
+                        onChange={(e) => updateSelectedData({ query: toRawTemplate(e.target.value, nodes) })}
+                        className="h-8 text-xs"
                       />
                     </div>
                     <div className="space-y-1">
@@ -608,9 +627,9 @@ export default function AdminWorkflows() {
                       />
                       <textarea
                         rows={5}
-                        className="border-input bg-background w-full rounded-md border p-2 font-mono text-xs"
-                        value={selectedData.user_prompt || ""}
-                        onChange={(e) => updateSelectedData({ user_prompt: e.target.value })}
+                        className="border-input bg-background w-full rounded-md border p-2 text-xs leading-relaxed"
+                        value={toDisplayTemplate(selectedData.user_prompt || "", nodes)}
+                        onChange={(e) => updateSelectedData({ user_prompt: toRawTemplate(e.target.value, nodes) })}
                       />
                     </div>
                   </>
@@ -627,9 +646,9 @@ export default function AdminWorkflows() {
                         onSelect={(tok) => updateSelectedData({ variable: tok })}
                       />
                       <Input
-                        value={selectedData.variable || ""}
-                        onChange={(e) => updateSelectedData({ variable: e.target.value })}
-                        className="h-8 font-mono text-xs"
+                        value={toDisplayTemplate(selectedData.variable || "", nodes)}
+                        onChange={(e) => updateSelectedData({ variable: toRawTemplate(e.target.value, nodes) })}
+                        className="h-8 text-xs"
                       />
                     </div>
                     <div className="space-y-1">
@@ -679,9 +698,9 @@ export default function AdminWorkflows() {
                       onSelect={(tok) => updateSelectedData({ output_template: tok })}
                     />
                     <Input
-                      value={selectedData.output_template || "{{llm_1.text}}"}
-                      onChange={(e) => updateSelectedData({ output_template: e.target.value })}
-                      className="h-8 font-mono text-xs"
+                      value={toDisplayTemplate(selectedData.output_template || "{{llm_1.text}}", nodes)}
+                      onChange={(e) => updateSelectedData({ output_template: toRawTemplate(e.target.value, nodes) })}
+                      className="h-8 text-xs"
                     />
                   </div>
                 )}

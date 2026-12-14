@@ -17,7 +17,10 @@ const CATEGORIES = [
   { key: "scenic", label: "景区" },
 ]
 
+import { useI18n } from "@/lib/i18n"
+
 export default function PortalDiscover() {
+  const { t } = useI18n()
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const [keyword, setKeyword] = useState(params.get("q") || "")
@@ -59,10 +62,10 @@ export default function PortalDiscover() {
       <header className="max-w-2xl">
         {/*<p className="text-sm font-medium tracking-wide text-portal-forest">发现乡野</p>*/}
         <h1 className="mt-3 text-[30px] leading-tight font-semibold tracking-tight text-balance sm:text-[38px]">
-          探索真实的村落与风景
+          {t("discover.title")}
         </h1>
         <p className="mt-4 text-[16px] leading-8 text-portal-warmgray">
-          以目的地为入口，浏览全国不同乡村的文化、自然与生活方式。
+          {t("discover.desc")}
         </p>
       </header>
 

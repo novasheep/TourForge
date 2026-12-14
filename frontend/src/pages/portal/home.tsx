@@ -14,7 +14,10 @@ const TYPE_LABEL: Record<string, string> = {
   cafe: "乡村消费", homestay: "住宿", food: "乡村美食",
 }
 
+import { useI18n } from "@/lib/i18n"
+
 export default function PortalHome() {
+  const { t } = useI18n()
   const navigate = useNavigate()
   const [q, setQ] = useState("")
   const site = useSiteConfig()
@@ -46,12 +49,12 @@ export default function PortalHome() {
           <div>
             {/*<p className="text-sm font-medium tracking-wide text-portal-forest">{site.site_name} 2.0</p>*/}
             <h1 className="mt-4 text-[40px] leading-[1.08] font-semibold tracking-tight text-balance sm:text-[52px] md:text-[60px]">
-              去乡野，
+              {t("home.hero.line1")}
               <br className="hidden sm:block" />
-              遇见不一样的生活。
+              {t("home.hero.line2")}
             </h1>
             <p className="mt-6 max-w-md text-[17px] leading-8 text-portal-warmgray">
-              发现山川村落里的故事，让 AI 陪你规划下一段旅行。
+              {t("home.hero.desc")}
             </p>
 
             {/* AI 规划输入 */}

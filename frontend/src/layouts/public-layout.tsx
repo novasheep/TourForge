@@ -11,14 +11,18 @@ import { useSiteConfig } from "@/lib/site-config"
 import { useThemeClass } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
-const NAV: { to: string; label: string; end?: boolean }[] = [
-  { to: "/", label: "首页", end: true },
-  { to: "/discover", label: "发现乡野" },
-  { to: "/community", label: "旅行社区" },
+import { useI18n } from "@/lib/i18n"
+import { LanguageToggle } from "@/components/common/language-toggle"
+
+const NAV: { to: string; key: string; end?: boolean }[] = [
+  { to: "/", key: "nav.home", end: true },
+  { to: "/discover", key: "nav.discover" },
+  { to: "/community", key: "nav.community" },
 ]
 
 /** 公开旅行门户布局：顶部导航（移动端收纳为菜单）+ 内容 + 页脚。 */
 export default function PublicLayout() {
+  const { t } = useI18n()
   const { auth, logout } = useAuth()
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -78,7 +82,7 @@ export default function PublicLayout() {
                   )
                 }
               >
-                {item.label}
+                {t(item.key)}
               </NavLink>
             ))}
           </nav>
@@ -92,8 +96,9 @@ export default function PublicLayout() {
               )}
             >
               <Sparkles className="size-4" />
-              AI 伴旅
+              {t("nav.ai")}
             </Link>
+            <LanguageToggle className={transparent ? "text-white hover:bg-white/15" : ""} />
             <ThemeSwitcher light={transparent} />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -167,13 +172,13 @@ export default function PublicLayout() {
         {/* 移动端菜单 */}
         {menuOpen && (
           <nav className="border-t border-portal-line/70 bg-portal-bg px-5 py-3 md:hidden">
-            {[...NAV, { to: "/app/ai", label: "AI 伴旅" }].map((item) => (
+            {[...NAV, { to: "/app/ai", key: "nav.ai" }].map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className="block rounded-md px-3 py-2.5 text-[15px] text-portal-ink/85 hover:bg-portal-forest/8"
               >
-                {item.label}
+                {t(item.key)}
               </NavLink>
             ))}
           </nav>
@@ -198,8 +203,8 @@ export default function PublicLayout() {
           <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-portal-warmgray">
             <div className="grid gap-2">
               <span className="text-portal-ink/70">探索</span>
-              <Link to="/discover" className="portal-ring rounded transition-colors hover:text-portal-ink">发现乡野</Link>
-              <Link to="/community" className="portal-ring rounded transition-colors hover:text-portal-ink">旅行社区</Link>
+              <Link to="/discover" className="portal-ring rounded transition-colors hover:text-portal-ink">{t("nav.discover")}</Link>
+              <Link to="/community" className="portal-ring rounded transition-colors hover:text-portal-ink">{t("nav.community")}</Link>
             </div>
             <div className="grid gap-2">
               <span className="text-portal-ink/70">服务</span>

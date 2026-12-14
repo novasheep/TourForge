@@ -234,7 +234,246 @@ def ensure_seed_data(db: Session) -> None:
     # 既保证空库仍有东勤村可演示（village_id=1 的稳定约定），也避免基础测试环境被外部数据淹没。
     _ensure_panorama_pilot_village(db)
     ensure_luotian_vr_seed(db)
+    _ensure_featured_destinations(db)
     db.commit()
+
+
+def _ensure_featured_destinations(db: Session) -> None:
+    """Seed open-source featured destinations: Hongcun (with 3D VR) & Beijing landmarks."""
+    from app.models.vr import ScenicSpot, VRScene, VillageVRConfig
+
+    # 1. 宏村（安徽黄山黟县）+ 3D VR 云游
+    hongcun = db.query(Village).filter(Village.name == "宏村").first()
+    if not hongcun:
+        hongcun = Village(
+            name="宏村",
+            province="安徽省",
+            city="黄山市",
+            district="黟县",
+            town="宏村镇",
+            description="世界文化遗产、徽派古村落典范，以南湖、月沼为核心构建独特的仿生水系，素有「中国画里的乡村」美誉。支持站内 3D VR 云游体验。",
+            center_lng=117.9896,
+            center_lat=30.0038,
+            cover_image_url="",
+        )
+        db.add(hongcun)
+        db.flush()
+        db.add_all(
+            [
+                Resource(
+                    village_id=hongcun.id,
+                    name="南湖画桥",
+                    resource_type="scenic",
+                    address="安徽省黄山市黟县宏村南湖",
+                    description="宏村最具代表性的徽派水景，湖面如镜，倒映白墙黛瓦与远山，是写生与摄影必打卡地。",
+                    duration_minutes=45,
+                    estimated_cost=0,
+                    longitude=117.9892,
+                    latitude=30.0018,
+                    culture_score=0.95,
+                    verification_status="verified",
+                ),
+                Resource(
+                    village_id=hongcun.id,
+                    name="月沼",
+                    resource_type="scenic",
+                    address="安徽省黄山市黟县宏村中心",
+                    description="建于明永乐年间的半月形古水塘，四周徽派古宅环绕，晨雾与夜色极具诗意。",
+                    duration_minutes=40,
+                    estimated_cost=0,
+                    longitude=117.9898,
+                    latitude=30.0042,
+                    culture_score=0.98,
+                    verification_status="verified",
+                ),
+                Resource(
+                    village_id=hongcun.id,
+                    name="承志堂",
+                    resource_type="culture",
+                    address="安徽省黄山市黟县宏村",
+                    description="清末大盐商汪定贵住宅，被誉为「民间故宫」，以精美绝伦的徽州木雕与三雕艺术闻名。",
+                    duration_minutes=60,
+                    estimated_cost=0,
+                    longitude=117.9904,
+                    latitude=30.0051,
+                    culture_score=0.96,
+                    verification_status="verified",
+                ),
+            ]
+        )
+        db.add(
+            CultureDocument(
+                village_id=hongcun.id,
+                title="宏村徽派建筑与仿生水系",
+                content="宏村始建于南宋绍兴年间，全村按牛形仿生学规划布局：雷岗山为牛头，参天古树为牛角，民居为牛身，月沼为牛胃，南湖为牛肚，水圳九曲十弯穿户而过，是中国古代村落规划的杰作。",
+                source_url="project://tourforge-seed",
+                tags=["宏村", "徽派建筑", "世界遗产", "indexed:local"],
+                verification_status="verified",
+            )
+        )
+
+    # Ensure Hongcun 3D VR Config & Scenes
+    if not db.query(VillageVRConfig).filter(VillageVRConfig.village_id == hongcun.id).first():
+        vr_cfg = VillageVRConfig(
+            village_id=hongcun.id,
+            enabled=True,
+            default_mode="aerial",
+            aerial_title="宏村 · 徽派水墨 3D 云游",
+            aerial_subtitle="拖拽旋转俯瞰南湖、月沼与徽派马头墙，点击地标进入沉浸式全景视角",
+            origin_lng=117.9896,
+            origin_lat=30.0038,
+        )
+        db.add(vr_cfg)
+        db.flush()
+        s1 = VRScene(
+            village_id=hongcun.id,
+            code="hongcun-nanhu",
+            name="南湖画桥全景",
+            scene_type="panorama",
+            description="立于南湖画桥之上，远眺雷岗山与白墙黛瓦倒影。",
+            is_entry=True,
+            sort_order=1,
+        )
+        s2 = VRScene(
+            village_id=hongcun.id,
+            code="hongcun-yuezhao",
+            name="月沼古塘全景",
+            scene_type="panorama",
+            description="宏村核心半月形古水塘，四周祠堂与古民居环抱。",
+            is_entry=False,
+            sort_order=2,
+        )
+        db.add_all([s1, s2])
+        db.flush()
+        db.add_all(
+            [
+                ScenicSpot(
+                    village_id=hongcun.id,
+                    scene_id=s1.id,
+                    code="spot-nanhu",
+                    name="南湖画桥",
+                    category="landmark",
+                    summary="宏村标志性水景与徽派写生胜地。",
+                    world_x=-18.0,
+                    world_y=0.0,
+                    world_z=22.0,
+                    lng=117.9892,
+                    lat=30.0018,
+                    sort_order=1,
+                ),
+                ScenicSpot(
+                    village_id=hongcun.id,
+                    scene_id=s2.id,
+                    code="spot-yuezhao",
+                    name="月沼",
+                    category="culture",
+                    summary="明代半月形古水塘，宏村仿生水系核心。",
+                    world_x=6.0,
+                    world_y=0.0,
+                    world_z=-4.0,
+                    lng=117.9898,
+                    lat=30.0042,
+                    sort_order=2,
+                ),
+                ScenicSpot(
+                    village_id=hongcun.id,
+                    scene_id=s2.id,
+                    code="spot-chengzhitang",
+                    name="承志堂",
+                    category="architecture",
+                    summary="徽州木雕艺术巅峰，素有民间故宫之称。",
+                    world_x=24.0,
+                    world_y=0.0,
+                    world_z=-18.0,
+                    lng=117.9904,
+                    lat=30.0051,
+                    sort_order=3,
+                ),
+            ]
+        )
+
+    # 2. 北京（故宫博物院、天安门广场、天坛公园、八达岭长城）
+    beijing = db.query(Village).filter(Village.name == "北京").first()
+    if not beijing:
+        beijing = Village(
+            name="北京",
+            province="北京市",
+            city="北京市",
+            district="东城区",
+            town="中轴线核心区",
+            description="三千年建城史、八百余年建都史的历史文化名城，汇聚故宫博物院、天安门广场、天坛公园、八达岭长城等世界级文化地标。",
+            center_lng=116.397128,
+            center_lat=39.916527,
+            cover_image_url="",
+        )
+        db.add(beijing)
+        db.flush()
+        db.add_all(
+            [
+                Resource(
+                    village_id=beijing.id,
+                    name="故宫博物院",
+                    resource_type="culture",
+                    address="北京市东城区景山前街4号",
+                    description="明清两代皇家宫殿（紫禁城），世界上现存规模最大、保存最为完整的木质结构古建筑群之一。",
+                    duration_minutes=210,
+                    estimated_cost=60,
+                    longitude=116.397026,
+                    latitude=39.918058,
+                    culture_score=0.99,
+                    verification_status="verified",
+                ),
+                Resource(
+                    village_id=beijing.id,
+                    name="天安门广场",
+                    resource_type="scenic",
+                    address="北京市东城区东长安街",
+                    description="北京中轴线核心地标，毗邻人民英雄纪念碑、国家博物馆与故宫午门。",
+                    duration_minutes=60,
+                    estimated_cost=0,
+                    longitude=116.397477,
+                    latitude=39.908692,
+                    culture_score=0.96,
+                    verification_status="verified",
+                ),
+                Resource(
+                    village_id=beijing.id,
+                    name="天坛公园",
+                    resource_type="culture",
+                    address="北京市东城区天坛东里甲1号",
+                    description="明清皇帝祭天祈谷之圣地，祈年殿三重檐攒尖顶建筑是中国古代建筑美学典范。",
+                    duration_minutes=120,
+                    estimated_cost=34,
+                    longitude=116.410886,
+                    latitude=39.881949,
+                    culture_score=0.97,
+                    verification_status="verified",
+                ),
+                Resource(
+                    village_id=beijing.id,
+                    name="八达岭长城",
+                    resource_type="scenic",
+                    address="北京市延庆区G6京藏高速58号出口",
+                    description="明长城最具代表性的精华段，居庸关外重要关隘，登临好汉坡可俯瞰群山峻岭。",
+                    duration_minutes=240,
+                    estimated_cost=40,
+                    longitude=116.0169,
+                    latitude=40.3598,
+                    culture_score=0.98,
+                    verification_status="verified",
+                ),
+            ]
+        )
+        db.add(
+            CultureDocument(
+                village_id=beijing.id,
+                title="北京中轴线与皇家建筑群",
+                content="北京中轴线全长约 7.8 公里，南起永定门，经天坛、天安门广场、故宫博物院、景山至钟鼓楼，展现了中国传统都城规划「择中立国」的礼制秩序。",
+                source_url="project://tourforge-seed",
+                tags=["北京", "故宫", "天坛", "长城", "indexed:local"],
+                verification_status="verified",
+            )
+        )
 
 
 def _ensure_panorama_pilot_village(db: Session) -> None:
