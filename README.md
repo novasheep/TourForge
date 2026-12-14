@@ -39,6 +39,18 @@
 
 ---
 
+## 🖼️ Screenshots
+
+| Tourist Portal (Auto EN/ZH) | Built-in AI Workflow Studio |
+| :---: | :---: |
+| ![Portal Home](docs/assets/screenshots/home.jpg) | ![Workflow Studio](docs/assets/screenshots/workflow-studio.jpg) |
+
+| Local RAG Knowledge Base | Encrypted API Key Config Center |
+| :---: | :---: |
+| ![Knowledge Base](docs/assets/screenshots/knowledge-base.png) | ![Secret Config](docs/assets/screenshots/settings-secrets.jpg) |
+
+---
+
 ## 🏗️ Architecture
 
 ```text

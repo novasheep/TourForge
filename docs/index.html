@@ -175,11 +175,11 @@
         height: 68px;
       }
       main {
-        max-width: 820px;
+        max-width: 920px;
         margin: 0 auto;
         padding: 16px 40px 80px;
-        line-height: 1.8;
-        font-size: 15px;
+        line-height: 1.85;
+        font-size: 16px;
       }
       .meta-bar {
         text-align: right;
@@ -290,18 +290,23 @@
       .sidebar-toggle:hover { background: var(--theme-soft); }
       body.sidebar-collapsed aside { display: none; }
       .hero { text-align: center; padding: 12px 0 24px; }
-      .hero-title { display: inline-flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 800; color: var(--text-strong); }
-      .hero-tagline { color: var(--muted); font-size: 14px; margin: 10px 0 16px; }
-      .hero-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
-      .hero-callout { text-align: left; padding: 12px 16px; border-left: 3px solid var(--theme); background: var(--theme-soft); border-radius: 0 6px 6px 0; font-size: 14px; margin: 0 0 28px; }
-      .card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 16px 0 32px; }
+      .hero-title { display: inline-flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 800; color: var(--text-strong); }
+      .hero-tagline { color: var(--muted); font-size: 16px; margin: 12px 0 18px; }
+      .hero-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+      .hero-callout { text-align: left; padding: 14px 18px; border-left: 3px solid var(--theme); background: var(--theme-soft); border-radius: 0 6px 6px 0; font-size: 15px; margin: 0 0 32px; }
+      .card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 18px 0 36px; }
       @media (max-width: 960px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (max-width: 560px) { .card-grid { grid-template-columns: 1fr; } }
-      .doc-card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: var(--bg); transition: border-color 0.15s, transform 0.15s; cursor: pointer; text-align: left; }
+      .doc-card { border: 1px solid var(--border); border-radius: 10px; padding: 18px; background: var(--bg); transition: border-color 0.15s, transform 0.15s; cursor: pointer; text-align: left; }
       .doc-card:hover { border-color: var(--theme); transform: translateY(-2px); }
-      .doc-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--text-strong); }
-      .doc-card p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-      .doc-card span { font-size: 12.5px; color: var(--theme); font-weight: 600; }
+      .doc-card h4 { margin: 0 0 8px; font-size: 16px; color: var(--text-strong); }
+      .doc-card p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+      .doc-card span { font-size: 13.5px; color: var(--theme); font-weight: 600; }
+      .shot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 18px 0 36px; }
+      @media (max-width: 720px) { .shot-grid { grid-template-columns: 1fr; } }
+      .shot-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg); }
+      .shot-card img { width: 100%; display: block; border-bottom: 1px solid var(--border); }
+      .shot-card figcaption { padding: 10px 14px; font-size: 13.5px; color: var(--muted); }
       .lang-wrap { position: relative; }
       .lang-menu {
         position: absolute;
@@ -482,8 +487,8 @@
             ];
         return `
           <div class="hero">
-            <div class="hero-title"><img src="./assets/logo-wordmark.png" alt="TourForge" style="height:52px;width:auto;" /></div>
-            <div class="hero-tagline">${isZh ? "轻量级开源 AI 文旅规划与可视化工作流平台" : "Lightweight Open-Source AI Travel & Visual Workflow Studio"}</div>
+            <div class="hero-title"><img src="./assets/logo.svg" alt="TourForge" width="52" height="52" /> TourForge</div>
+            <div class="hero-tagline">${isZh ? "轻量级开源 AI 文旅规划、3D VR 云游与可视化工作流平台" : "Lightweight Open-Source AI Travel, 3D VR & Visual Workflow Studio"}</div>
             <div class="hero-badges">
               <img src="https://img.shields.io/github/stars/novasheep/TourForge?style=flat-square&color=42b983" alt="stars" />
               <img src="https://img.shields.io/github/last-commit/novasheep/TourForge?style=flat-square&color=3b82f6" alt="last commit" />
@@ -491,14 +496,31 @@
             </div>
             <div class="hero-callout">${
               isZh
-                ? "TourForge 内置原生 DAG 工作流引擎、本地文化知识库检索与加密 API 密钥配置中心，开箱即用，易于二次开发。"
-                : "TourForge ships with a native DAG workflow engine, local knowledge RAG, and an encrypted API key config center — lightweight and built for secondary development."
+                ? "TourForge 内置原生 DAG 工作流引擎、Bisheng 风格本地 RAG 向量知识库、加密 API 密钥配置中心与 Three.js 3D VR 云游，零外部 Dify 依赖，Docker Compose 一键启动。"
+                : "TourForge ships with a native DAG workflow engine, local RAG vector knowledge base, encrypted API key config center, and Three.js 3D VR cloud tours — zero Dify dependency, one-click Docker deployment."
             }</div>
           </div>
           <h2>${isZh ? "从这里开始" : "Start Here"}</h2>
           <div class="card-grid">
             ${cards.map((c) => `<div class="doc-card" data-file="${c.file}"><h4>${c.t}</h4><p>${c.d}</p><span>${c.l}</span></div>`).join("")}
           </div>
+          <h2>${isZh ? "系统界面预览" : "Product Preview"}</h2>
+          <div class="shot-grid">
+            <figure class="shot-card"><img src="./assets/screenshots/home.jpg" alt="Portal Home" /><figcaption>${isZh ? "游客端首页 · 中英双语自动适配" : "Tourist Portal · Auto EN/ZH i18n"}</figcaption></figure>
+            <figure class="shot-card"><img src="./assets/screenshots/workflow-studio.jpg" alt="Workflow Studio" /><figcaption>${isZh ? "内置 AI 工作流编排画布（零 Dify）" : "Built-in Visual AI Workflow Studio"}</figcaption></figure>
+            <figure class="shot-card"><img src="./assets/screenshots/knowledge-base.png" alt="Knowledge Base" /><figcaption>${isZh ? "本地 RAG 知识库 · 切分策略与分段预览" : "Local RAG Knowledge Base & Chunking"}</figcaption></figure>
+            <figure class="shot-card"><img src="./assets/screenshots/settings-secrets.jpg" alt="Secret Config" /><figcaption>${isZh ? "在线加密 API 密钥配置中心" : "Encrypted Runtime API Key Config"}</figcaption></figure>
+          </div>
+          <h2>${isZh ? "核心能力一览" : "Core Capabilities"}</h2>
+          <table>
+            <thead><tr><th>${isZh ? "模块" : "Module"}</th><th>${isZh ? "实现方式" : "Implementation"}</th><th>${isZh ? "说明" : "Description"}</th></tr></thead>
+            <tbody>
+              <tr><td><strong>${isZh ? "AI 工作流引擎" : "AI Workflow Engine"}</strong></td><td>FastAPI DAG + React Flow</td><td>${isZh ? "可视化节点拖拽、上游变量引用、试运行追踪与版本发布" : "Visual node graph, upstream variable picker, live traces & versioning"}</td></tr>
+              <tr><td><strong>${isZh ? "本地 RAG 知识库" : "Local RAG Knowledge"}</strong></td><td>TF-IDF + Cosine Vector</td><td>${isZh ? "智能/层级/自定义切分策略、分段预览与实时检索" : "Smart/heading/custom chunking, segment preview & instant retrieval"}</td></tr>
+              <tr><td><strong>${isZh ? "密钥安全中心" : "Secret Config Center"}</strong></td><td>SHA256-CTR + HMAC</td><td>${isZh ? "在线配置 API Key、加密落库、接口脱敏与操作审计" : "Encrypted at rest, masked API responses, hot-reload & audit logs"}</td></tr>
+              <tr><td><strong>${isZh ? "3D VR 云游" : "3D VR Cloud Tours"}</strong></td><td>Three.js WebGL</td><td>${isZh ? "内置北京中轴线（故宫/天坛/长城）与宏村徽派 3D 交互场景" : "Interactive 3D landmarks for Beijing & Hongcun with scene hotspots"}</td></tr>
+            </tbody>
+          </table>
         `;
       }
 

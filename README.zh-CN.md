@@ -39,6 +39,18 @@
 
 ---
 
+## 🖼️ 系统界面预览
+
+| 游客端首页（中英双语自动适配） | 内置 AI 工作流编排画布（零 Dify） |
+| :---: | :---: |
+| ![游客端首页](docs/assets/screenshots/home.jpg) | ![AI 工作流编排](docs/assets/screenshots/workflow-studio.jpg) |
+
+| 本地 RAG 知识库与切分策略 | 在线加密 API 密钥配置中心 |
+| :---: | :---: |
+| ![本地知识库](docs/assets/screenshots/knowledge-base.png) | ![密钥配置中心](docs/assets/screenshots/settings-secrets.jpg) |
+
+---
+
 ## 🚀 快速开始
 
 ### 方式一：Docker Compose 一键启动（推荐）
