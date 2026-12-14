@@ -86,10 +86,11 @@ def admit(data: Admission, db: Session = Depends(get_db), actor: dict = Depends(
 
 
 @router.post("/sync")
-async def sync(db: Session = Depends(get_db), actor: dict = Depends(manage)):
-    """将已核验的文化文档切片并向量化至内置本地 RAG 知识库（完全自研，零 Dify 依赖）。"""
-    from app.services.rag_service import rebuild_vector_index
+async def sync(payload: dict | None = None, db: Session = Depends(get_db), actor: dict = Depends(manage)):
+    """将已核验的文化文档按切分策略切片并向量化至内置本地 RAG 知识库。"""
+    from app.services.rag_service import get_chunk_config, rebuild_vector_index
 
+    body = payload or {}
     docs = eligible_documents(db)
     synced: list[int] = []
     for doc in docs:
@@ -98,11 +99,25 @@ async def sync(db: Session = Depends(get_db), actor: dict = Depends(manage)):
         doc.tags = tags
         synced.append(doc.id)
     db.commit()
-    stats = rebuild_vector_index(db)
+    stats = rebuild_vector_index(
+        db,
+        strategy=body.get("strategy"),
+        chunk_size=body.get("chunk_size"),
+        overlap=body.get("overlap"),
+        separator=body.get("separator"),
+    )
     return {
         "synced": synced,
         "failed": [],
         "chunks": stats["chunks"],
+        "config": get_chunk_config(),
         "status": "completed",
         "note": f"已完成 {stats['documents']} 篇文档（共 {stats['chunks']} 个语义分块）的本地 RAG 向量化索引。",
     }
+
+
+@router.get("/documents/{doc_id}/chunks")
+def list_document_chunks(doc_id: int, db: Session = Depends(get_db), actor: dict = Depends(manage)):
+    from app.services.rag_service import get_chunk_config, get_document_chunks
+
+    return {"config": get_chunk_config(), "chunks": get_document_chunks(db, doc_id)}

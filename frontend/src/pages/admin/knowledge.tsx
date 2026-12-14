@@ -35,6 +35,46 @@ export default function AdminKnowledge() {
   const qc = useQueryClient()
   const site = useSiteConfig()
   const [open, setOpen] = useState(false)
+  const [strategyOpen, setStrategyOpen] = useState(false)
+  const [strategy, setStrategy] = useState<"smart" | "heading" | "custom">("smart")
+  const [chunkSize, setChunkSize] = useState(360)
+  const [overlap, setOverlap] = useState(60)
+  const [separator, setSeparator] = useState("\\n\\n")
+  const [indexing, setIndexing] = useState(false)
+  const [chunksDoc, setChunksDoc] = useState<Doc | null>(null)
+  const [chunksList, setChunksList] = useState<{ chunk_index: number; length: number; content: string }[]>([])
+  const [chunksLoading, setChunksLoading] = useState(false)
+
+  async function openChunks(doc: Doc) {
+    setChunksDoc(doc)
+    setChunksLoading(true)
+    try {
+      const { data: res } = await api.get(`/admin/knowledge/documents/${doc.id}/chunks`)
+      setChunksList(res.chunks || [])
+    } catch {
+      setChunksList([])
+    } finally {
+      setChunksLoading(false)
+    }
+  }
+
+  async function runVectorSync() {
+    setIndexing(true)
+    try {
+      const { data: res } = await api.post("/admin/knowledge/sync", {
+        strategy,
+        chunk_size: chunkSize,
+        overlap,
+        separator,
+      })
+      toast.success(res.note || `已完成 ${res.synced.length} 篇文档的本地向量化索引`)
+      setStrategyOpen(false)
+    } catch (e: any) {
+      toast.error(e?.response?.data?.detail || "向量化失败")
+    } finally {
+      setIndexing(false)
+    }
+  }
   const [form, setForm] = useState<any>({ id: 0, village_id: 0, title: "", content: "", source_url: "", review_status: "pending" })
   const [aiBusy, setAiBusy] = useState(false)
 
@@ -109,6 +149,7 @@ export default function AdminKnowledge() {
       header: "操作",
       cell: ({ row }) => (
         <div className="flex gap-1">
+          <Button variant="ghost" size="sm" onClick={() => openChunks(row.original)}>查看分段</Button>
           <Button variant="ghost" size="sm" onClick={() => { setForm({ ...row.original }); setOpen(true) }}>编辑</Button>
           <Button variant="ghost" size="sm" onClick={() => approve.mutate(row.original.id)}>通过</Button>
         </div>
@@ -128,8 +169,8 @@ export default function AdminKnowledge() {
             </p>*/}
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" onClick={async () => { try { const { data } = await api.post("/admin/knowledge/sync"); toast.success(data.note || `已完成 ${data.synced.length} 篇文档的本地向量化索引`) } catch (e: any) { toast.error(e?.response?.data?.detail || "同步失败") } }}>
-              <RefreshCw /> 同步到文档知识库
+            <Button variant="outline" onClick={() => setStrategyOpen(true)}>
+              <RefreshCw /> 切分策略与向量化
             </Button>
             <Button onClick={() => { setForm({ id: 0, village_id: villages[0]?.id || 0, title: "", content: "", source_url: "", review_status: "pending" }); setOpen(true) }}>
               <Plus /> 新建文档
@@ -139,6 +180,82 @@ export default function AdminKnowledge() {
         <KnowledgeAdmission />
         <DataTable columns={columns} data={data} filterColumn="title" filterPlaceholder="搜索文档…" emptyText={isLoading ? "加载中…" : "暂无文化文档"} />
       </div>
+
+      {/* Bisheng-style Chunking Strategy Dialog */}
+      <Dialog open={strategyOpen} onOpenChange={setStrategyOpen}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>文档切分策略与本地向量化</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-2 text-sm">
+            <div className="grid gap-3 md:grid-cols-3">
+              {[
+                { id: "smart", title: "智能切分", desc: "按段落与句末标点自然边界切分，适合大多数文档" },
+                { id: "heading", title: "按层级切分", desc: "按 Markdown 标题层级组织切分，适合结构化长文" },
+                { id: "custom", title: "自定义切分", desc: "按指定分隔符灵活切分段落" },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setStrategy(opt.id as any)}
+                  className={`rounded-lg border p-3 text-left transition-colors ${strategy === opt.id ? "border-primary bg-primary/5" : "hover:bg-muted/50"}`}
+                >
+                  <div className="font-medium">{opt.title}</div>
+                  <p className="text-muted-foreground mt-1 text-xs leading-relaxed">{opt.desc}</p>
+                </button>
+              ))}
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+              <div className="space-y-1">
+                <Label>最大切分长度（字符）</Label>
+                <Input type="number" min={100} max={2000} value={chunkSize} onChange={(e) => setChunkSize(Number(e.target.value))} />
+              </div>
+              <div className="space-y-1">
+                <Label>分段重叠长度（字符）</Label>
+                <Input type="number" min={0} max={400} value={overlap} onChange={(e) => setOverlap(Number(e.target.value))} />
+              </div>
+            </div>
+            {strategy === "custom" && (
+              <div className="space-y-1">
+                <Label>自定义分隔符</Label>
+                <Input value={separator} onChange={(e) => setSeparator(e.target.value)} placeholder="\n\n" />
+              </div>
+            )}
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setStrategyOpen(false)}>取消</Button>
+            <Button disabled={indexing} onClick={runVectorSync}>
+              {indexing ? "向量化中…" : "应用策略并重建本地向量索引"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Document Chunks Preview Dialog */}
+      <Dialog open={!!chunksDoc} onOpenChange={(v) => !v && setChunksDoc(null)}>
+        <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>分段预览：{chunksDoc?.title}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3 py-2">
+            {chunksLoading ? (
+              <p className="text-muted-foreground text-sm">加载分段中…</p>
+            ) : chunksList.length === 0 ? (
+              <p className="text-muted-foreground text-sm">该文档尚未审核通过或暂无分段，请先审核通过并点击「切分策略与向量化」。</p>
+            ) : (
+              chunksList.map((c) => (
+                <div key={c.chunk_index} className="rounded-lg border p-3 text-sm">
+                  <div className="text-muted-foreground mb-1.5 flex items-center justify-between text-xs">
+                    <span className="font-medium">分段 {c.chunk_index + 1}</span>
+                    <span>{c.length} 字符</span>
+                  </div>
+                  <p className="whitespace-pre-wrap leading-relaxed">{c.content}</p>
+                </div>
+              ))
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
