@@ -450,12 +450,15 @@ class XiangjianAgent:
             village, matched = self.destinations.resolve(effective_message)
             docs = self.rag.retrieve(effective_message, village_id=village.id) if matched else []
             hits = [{"document_name": d.title, "content": d.content, "score": 0.8} for d in docs]
-            if hits:
+            if hits or self.llm.enabled():
                 async for text in self.llm.stream_answer_with_context(effective_message, hits):
                     for event in emit(feed(text)):
                         yield event
             else:
-                answer = "当前知识库中没有检索到与你问题直接相关的村落资料。你可以换一个已收录的村落名称，或让我先为你生成一份参考攻略。"
+                answer = (
+                    "你好！我是 TourForge AI 旅伴，可以帮你规划旅行路线、探索目的地文化或解答出行问题。\n\n"
+                    "当前系统尚未配置大模型 API Key，请管理员前往「管理后台 → 系统设置 → API 密钥与外部服务配置」填入 DeepSeek 或任意 OpenAI 兼容密钥（加密保存、即刻生效）后即可开始智能对话。"
+                )
                 buffer.append(answer)
                 yield {"type": "delta", "text": answer}
 

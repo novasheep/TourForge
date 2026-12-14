@@ -67,13 +67,127 @@ interface RunResult {
   error?: string | null
 }
 
-const NODE_META: Record<string, { label: string; color: string; icon: any }> = {
-  start: { label: "开始", color: "border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300", icon: Play },
-  knowledge: { label: "知识检索", color: "border-sky-500/50 bg-sky-500/10 text-sky-700 dark:text-sky-300", icon: BookOpen },
-  llm: { label: "LLM 大模型", color: "border-violet-500/50 bg-violet-500/10 text-violet-700 dark:text-violet-300", icon: Bot },
-  condition: { label: "条件分支", color: "border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300", icon: GitBranch },
-  template: { label: "模板转换", color: "border-cyan-500/50 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300", icon: FileCode2 },
-  end: { label: "结束", color: "border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-300", icon: Flag },
+const NODE_META: Record<string, { label: string; color: string; icon: any; outputs: { field: string; desc: string }[] }> = {
+  start: {
+    label: "开始",
+    color: "border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    icon: Play,
+    outputs: [
+      { field: "query", desc: "用户输入问题" },
+      { field: "user_location", desc: "用户当前位置" },
+      { field: "itinerary_summary", desc: "已核验行程摘要" },
+      { field: "message", desc: "原始消息" },
+    ],
+  },
+  knowledge: {
+    label: "知识检索",
+    color: "border-sky-500/50 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+    icon: BookOpen,
+    outputs: [
+      { field: "context", desc: "召回知识正文" },
+      { field: "count", desc: "命中条数" },
+    ],
+  },
+  llm: {
+    label: "LLM 大模型",
+    color: "border-violet-500/50 bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    icon: Bot,
+    outputs: [
+      { field: "text", desc: "模型生成文本" },
+      { field: "reasoning", desc: "思考过程" },
+    ],
+  },
+  condition: {
+    label: "条件分支",
+    color: "border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    icon: GitBranch,
+    outputs: [{ field: "result", desc: "条件布尔结果" }],
+  },
+  template: {
+    label: "模板转换",
+    color: "border-cyan-500/50 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+    icon: FileCode2,
+    outputs: [{ field: "text", desc: "转换后文本" }],
+  },
+  end: {
+    label: "结束",
+    color: "border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-300",
+    icon: Flag,
+    outputs: [],
+  },
+}
+
+function VariablePicker({
+  nodes,
+  currentId,
+  value,
+  onSelect,
+}: {
+  nodes: Node[]
+  currentId: string
+  value: string
+  onSelect: (token: string) => void
+}) {
+  const options: { nodeLabel: string; nodeId: string; field: string; desc: string; token: string }[] = []
+  nodes.forEach((n) => {
+    if (n.id === currentId) return
+    const ntype = String(n.type || (n.data as any)?.nodeType || "")
+    const meta = NODE_META[ntype]
+    if (!meta || !meta.outputs.length) return
+    const nodeLabel = String((n.data as any)?.label || meta.label)
+    const customInputs = ntype === "start" && Array.isArray((n.data as any)?.inputs) ? ((n.data as any).inputs as string[]) : null
+    const fields = customInputs ? customInputs.map((f) => ({ field: f, desc: "输入参数" })) : meta.outputs
+    fields.forEach((o) => {
+      options.push({
+        nodeLabel,
+        nodeId: n.id,
+        field: o.field,
+        desc: o.desc,
+        token: `{{${n.id}.${o.field}}}`,
+      })
+    })
+  })
+
+  // Parse currently referenced variables into readable "节点名称 / 字段" badges
+  const refs = Array.from(new Set((value || "").match(/\{\{\s*[a-zA-Z0-9_.-]+\s*\}\}/g) || []))
+  const labelFor = (raw: string) => {
+    const inner = raw.replace(/^\{\{\s*|\s*\}\}$/g, "")
+    const [nid, field] = inner.split(".")
+    const found = options.find((o) => o.nodeId === nid && o.field === field)
+    if (found) return `${found.nodeLabel} / ${found.field}`
+    const n = nodes.find((x) => x.id === nid)
+    return n ? `${(n.data as any)?.label || nid} / ${field || ""}` : inner
+  }
+
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between gap-2">
+        <select
+          className="border-input bg-background text-primary h-7 w-full rounded-md border px-2 text-[11px] font-medium"
+          value=""
+          onChange={(e) => {
+            if (e.target.value) onSelect(e.target.value)
+          }}
+        >
+          <option value="">+ 选择并引用上游节点变量…</option>
+          {options.map((o) => (
+            <option key={o.token} value={o.token}>
+              {o.nodeLabel} / {o.field}（{o.desc}）
+            </option>
+          ))}
+        </select>
+      </div>
+      {refs.length > 0 && (
+        <div className="flex flex-wrap gap-1">
+          {refs.map((r) => (
+            <Badge key={r} variant="secondary" className="h-5 px-1.5 text-[10px] font-normal text-sky-700 dark:text-sky-300">
+              {labelFor(r)}
+            </Badge>
+          ))}
+        </div>
+      )}
+    </div>
+  )
 }
 
 function StudioNode({ data, type, selected }: NodeProps) {
@@ -411,8 +525,14 @@ export default function AdminWorkflows() {
 
                 {selectedType === "knowledge" && (
                   <>
-                    <div className="space-y-1">
-                      <Label className="text-xs">检索查询模板</Label>
+                    <div className="space-y-1.5">
+                      <Label className="text-xs">检索查询变量</Label>
+                      <VariablePicker
+                        nodes={nodes}
+                        currentId={selectedNode.id}
+                        value={selectedData.query || ""}
+                        onSelect={(tok) => updateSelectedData({ query: tok })}
+                      />
                       <Input
                         value={selectedData.query || "{{start.query}}"}
                         onChange={(e) => updateSelectedData({ query: e.target.value })}
@@ -478,8 +598,14 @@ export default function AdminWorkflows() {
                         onChange={(e) => updateSelectedData({ system_prompt: e.target.value })}
                       />
                     </div>
-                    <div className="space-y-1">
-                      <Label className="text-xs">User Prompt（支持 {"{{node.field}}"}）</Label>
+                    <div className="space-y-1.5">
+                      <Label className="text-xs">User Prompt（点击下拉框插入上游变量）</Label>
+                      <VariablePicker
+                        nodes={nodes}
+                        currentId={selectedNode.id}
+                        value={selectedData.user_prompt || ""}
+                        onSelect={(tok) => updateSelectedData({ user_prompt: `${selectedData.user_prompt || ""}${selectedData.user_prompt ? "\n" : ""}${tok}` })}
+                      />
                       <textarea
                         rows={5}
                         className="border-input bg-background w-full rounded-md border p-2 font-mono text-xs"
@@ -492,8 +618,14 @@ export default function AdminWorkflows() {
 
                 {selectedType === "condition" && (
                   <>
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <Label className="text-xs">判断变量</Label>
+                      <VariablePicker
+                        nodes={nodes}
+                        currentId={selectedNode.id}
+                        value={selectedData.variable || ""}
+                        onSelect={(tok) => updateSelectedData({ variable: tok })}
+                      />
                       <Input
                         value={selectedData.variable || ""}
                         onChange={(e) => updateSelectedData({ variable: e.target.value })}
@@ -538,8 +670,14 @@ export default function AdminWorkflows() {
                 )}
 
                 {selectedType === "end" && (
-                  <div className="space-y-1">
-                    <Label className="text-xs">输出模板</Label>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs">输出变量</Label>
+                    <VariablePicker
+                      nodes={nodes}
+                      currentId={selectedNode.id}
+                      value={selectedData.output_template || ""}
+                      onSelect={(tok) => updateSelectedData({ output_template: tok })}
+                    />
                     <Input
                       value={selectedData.output_template || "{{llm_1.text}}"}
                       onChange={(e) => updateSelectedData({ output_template: e.target.value })}

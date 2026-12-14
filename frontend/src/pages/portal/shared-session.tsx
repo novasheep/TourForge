@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom"
+﻿import { useParams, Link } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 import { ArrowLeft, Loader2, Share2, UserRound } from "lucide-react"
 import { MarkdownMessage } from "@/components/user/markdown"
@@ -42,7 +42,7 @@ export default function SharedSessionPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-10 md:py-14">
       <Link to="/" className="portal-ring inline-flex items-center gap-1.5 text-sm text-portal-warmgray hover:text-portal-ink">
-        <ArrowLeft className="size-4" /> 乡见·共生
+        <ArrowLeft className="size-4" /> TourForge
       </Link>
 
       <header className="mt-5 border-b border-portal-line pb-5">

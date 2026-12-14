@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react"
+﻿import { useEffect, useState, type FormEvent } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2 } from "lucide-react"
 import { isAxiosError } from "axios"
@@ -64,7 +64,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   return (
     <main className="bg-muted/30 flex min-h-svh flex-col px-4 py-6 sm:px-8">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2.5 font-semibold"><BrandLogo className="text-primary" size={34} /><span>乡见·共生</span></Link>
+        <Link to="/" className="flex items-center gap-2.5 font-semibold"><BrandLogo className="text-primary" size={34} /><span>TourForge</span></Link>
         <Button variant="ghost" size="sm" asChild><Link to="/"><ArrowLeft />返回首页</Link></Button>
       </div>
       <div className="flex flex-1 items-center justify-center py-10 sm:py-14">
@@ -73,7 +73,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           <Card className="w-full rounded-2xl shadow-sm">
             <CardHeader className="gap-2 pb-2">
               <CardTitle><h1 className="text-2xl font-semibold">{registering ? "创建你的账号" : "欢迎回来"}</h1></CardTitle>
-              <CardDescription>{registering ? "加入乡见·共生，收藏乡野，记录和分享旅程。" : "登录后继续规划行程，探索属于你的乡野。"}</CardDescription>
+              <CardDescription>{registering ? "加入TourForge，收藏乡野，记录和分享旅程。" : "登录后继续规划行程，探索属于你的乡野。"}</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={submit} className="space-y-5" aria-describedby={error ? "auth-error" : undefined}>
