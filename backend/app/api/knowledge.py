@@ -87,7 +87,9 @@ def admit(data: Admission, db: Session = Depends(get_db), actor: dict = Depends(
 
 @router.post("/sync")
 async def sync(db: Session = Depends(get_db), actor: dict = Depends(manage)):
-    """将已核验的文化文档同步至内置本地知识库索引（无需外部 Dify）。"""
+    """将已核验的文化文档切片并向量化至内置本地 RAG 知识库（完全自研，零 Dify 依赖）。"""
+    from app.services.rag_service import rebuild_vector_index
+
     docs = eligible_documents(db)
     synced: list[int] = []
     for doc in docs:
@@ -96,9 +98,11 @@ async def sync(db: Session = Depends(get_db), actor: dict = Depends(manage)):
         doc.tags = tags
         synced.append(doc.id)
     db.commit()
+    stats = rebuild_vector_index(db)
     return {
         "synced": synced,
         "failed": [],
+        "chunks": stats["chunks"],
         "status": "completed",
-        "note": f"已将 {len(synced)} 篇已核验文档同步至内置本地知识库，AI 旅伴与工作流可实时检索。",
+        "note": f"已完成 {stats['documents']} 篇文档（共 {stats['chunks']} 个语义分块）的本地 RAG 向量化索引。",
     }

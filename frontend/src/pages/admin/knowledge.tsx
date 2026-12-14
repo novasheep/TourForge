@@ -128,7 +128,7 @@ export default function AdminKnowledge() {
             </p>*/}
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" onClick={async () => { try { const { data } = await api.post("/admin/knowledge/sync"); toast[data.failed.length ? "error" : "success"](`已提交 ${data.synced.length} 篇，失败 ${data.failed.length} 篇；索引状态以 Dify 为准`) } catch (e: any) { toast.error(e?.response?.data?.detail || "同步失败") } }}>
+            <Button variant="outline" onClick={async () => { try { const { data } = await api.post("/admin/knowledge/sync"); toast.success(data.note || `已完成 ${data.synced.length} 篇文档的本地向量化索引`) } catch (e: any) { toast.error(e?.response?.data?.detail || "同步失败") } }}>
               <RefreshCw /> 同步到文档知识库
             </Button>
             <Button onClick={() => { setForm({ id: 0, village_id: villages[0]?.id || 0, title: "", content: "", source_url: "", review_status: "pending" }); setOpen(true) }}>
