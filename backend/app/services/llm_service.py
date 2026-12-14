@@ -81,6 +81,9 @@ class LlmService:
     def __init__(self):
         self.settings = get_settings()
 
+    def enabled(self) -> bool:
+        return bool(self.settings.deepseek_api_key)
+
     async def structure_travel_intent(self, message: str) -> Dict[str, Any]:
         if not self.settings.deepseek_api_key:
             return self._fallback_intent(message)
@@ -408,11 +411,21 @@ class LlmService:
                 {
                     "role": "system",
                     "content": (
-                        "你是乡见·共生的乡村文化导游。只能依据提供的知识片段回答，不得编造其他村落的信息。"
-                        "如果片段不足以回答，请如实说明资料不足。回答自然、简洁，使用中文。"
+                        "You are TourForge AI Companion, a helpful travel planner and cultural guide. "
+                        "If local knowledge base excerpts are provided, prioritize them accurately. "
+                        "If no local excerpts match or they are insufficient, answer directly and helpfully using your general travel knowledge "
+                        "(e.g., practical itinerary, highlights, dining, and transport tips) — never refuse just because the local KB is empty. "
+                        "Always reply in the same language as the user's message (English for English queries, Chinese for Chinese queries)."
                     ),
                 },
-                {"role": "user", "content": f"问题：{question}\n\n可用资料：\n{evidence}"},
+                {
+                    "role": "user",
+                    "content": (
+                        f"User question: {question}\n\nLocal knowledge base excerpts:\n{evidence}"
+                        if evidence
+                        else question
+                    ),
+                },
             ],
             "temperature": 0.5,
             "max_tokens": 900,
@@ -456,11 +469,21 @@ class LlmService:
                 {
                     "role": "system",
                     "content": (
-                        "你是乡见·共生的乡村文化导游。只能依据提供的知识片段回答，不得编造其他村落的信息。"
-                        "如果片段不足以回答，请如实说明资料不足。回答自然、简洁，使用中文。"
+                        "You are TourForge AI Companion, a helpful travel planner and cultural guide. "
+                        "If local knowledge base excerpts are provided, prioritize them accurately. "
+                        "If no local excerpts match or they are insufficient, answer directly and helpfully using your general travel knowledge "
+                        "(e.g., practical itinerary, highlights, dining, and transport tips) — never refuse just because the local KB is empty. "
+                        "Always reply in the same language as the user's message (English for English queries, Chinese for Chinese queries)."
                     ),
                 },
-                {"role": "user", "content": f"问题：{question}\n\n可用资料：\n{evidence}"},
+                {
+                    "role": "user",
+                    "content": (
+                        f"User question: {question}\n\nLocal knowledge base excerpts:\n{evidence}"
+                        if evidence
+                        else question
+                    ),
+                },
             ],
             "temperature": 0.5,
             "max_tokens": 800,
