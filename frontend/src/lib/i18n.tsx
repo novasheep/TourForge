@@ -548,6 +548,11 @@ const ZH_TO_EN: Record<string, string> = {
   "扰动点数": "Perturbed Stops",
   // Split text-node fragments
   "个资源 · 存于对象存储（MinIO）": "assets · Object Storage",
+  "TourForge智能助手": "TourForge AI Assistant",
+  "今天想去哪里走走？": "Where would you like to go today?",
+  "说说你的旅行想法，例如：周末去东勤村玩一天，预算600元。我会为你生成可保存的攻略和专属地图。": "Describe your travel idea (e.g. 2 days in Beijing or Hongcun) and I'll generate a structured itinerary and map.",
+  "（生成中断，请重试）": "(Generation interrupted, please retry)",
+  "(生成中断，请重试)": "(Generation interrupted, please retry)",
 }
 
 const REGEX_ZH_TO_EN: [RegExp, (...args: string[]) => string][] = [

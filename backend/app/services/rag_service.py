@@ -178,10 +178,21 @@ def rebuild_vector_index(
 
 
 class RagService:
-    def search(self, db: Session, query: str, village_id: Optional[int] = None, top_k: int = 4) -> List[dict]:
+    def __init__(self, db: Optional[Session] = None):
+        self.db = db
+
+    def search(self, db_or_query: Any, query: Optional[str] = None, village_id: Optional[int] = None, top_k: int = 4) -> List[dict]:
+        if isinstance(db_or_query, str):
+            db = self.db
+            q_str = db_or_query
+        else:
+            db = db_or_query
+            q_str = query or ""
+        if db is None:
+            return []
         if not _VECTOR_CHUNKS:
             rebuild_vector_index(db)
-        q_tokens = _tokenize(query)
+        q_tokens = _tokenize(q_str)
         if not q_tokens:
             return []
         q_tf = Counter(q_tokens)
