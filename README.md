@@ -1,0 +1,132 @@
+# TourForge
+
+<p align="center">
+  <strong>Lightweight Open-Source AI Travel Planning, Visual Workflow Studio &amp; Destination Community Platform</strong>
+</p>
+
+<p align="center">
+  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License" />
+  <img src="https://img.shields.io/badge/Frontend-React_19_+_TypeScript-61dafb.svg" alt="Frontend" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI_+_SQLAlchemy_2.0-009688.svg" alt="Backend" />
+  <img src="https://img.shields.io/badge/Workflow-Built--in_DAG_Studio-7c3aed.svg" alt="Workflow" />
+  <img src="https://img.shields.io/badge/i18n-Auto_EN_%2F_ZH-10b981.svg" alt="i18n" />
+</p>
+
+---
+
+## ✨ Key Features
+
+- **Built-in Visual AI Workflow Studio (Zero Dify Dependency)**: A native DAG workflow engine inside FastAPI paired with a React Flow visual studio in the Admin Console. Drag and connect `Start`, `Knowledge (RAG)`, `LLM`, `Condition`, `Template`, and `End` nodes, test-run with per-node latency traces, and publish versioned workflows — no heavy external Dify containers required.
+- **Encrypted Runtime API Key Config Center**: Configure OpenAI-compatible / DeepSeek, Spark Lite, Amap, and MinIO credentials directly from the Admin UI. All secrets are encrypted at rest using `APP_SECRET`-derived authenticated encryption (SHA256-CTR + HMAC-SHA256), never exposed in plaintext by any API, hot-reloaded without restarting, and tracked in audit logs.
+- **AI Companion & Multi-Constraint Itinerary Engine**: Real-time SSE streaming chat, destination disambiguation, custom multi-constraint itinerary optimization, editable structured itineraries, and version history.
+- **Dual-Channel Map Integration**: Interactive in-app maps (Amap JS API 2.0 with cached real road polylines) + one-click personal navigation maps via Amap MCP Server.
+- **Automatic i18n (English / Chinese)**: Automatically detects the user's OS/browser locale and provides an instant one-click language switcher.
+- **Multi-Workspace RBAC**: Dedicated workspaces for **Tourists**, **Merchants** (strict tenant isolation), and **Administrators** (workflows, knowledge base, content moderation, algorithm lab, and audit logs).
+
+---
+
+## 🏗️ Architecture
+
+```text
+┌────────────────────────────────────────────────────────────────────┐
+│  Frontend (React 19 + TypeScript + Vite + shadcn/ui + React Flow)  │
+│  Tourist Portal  │  Merchant Workspace  │  Admin & Workflow Studio │
+└─────────────────────────────────┬──────────────────────────────────┘
+                                  │  /api (Bearer Token + SSE)
+┌─────────────────────────────────▼──────────────────────────────────┐
+│  Backend (FastAPI + SQLAlchemy 2.0 + Pydantic v2)                  │
+│  · Native DAG Workflow Engine + Local Knowledge RAG                │
+│  · Encrypted Secret Config Center (Hot-Reload + Audit Log)         │
+│  · Multi-Constraint Itinerary Planner + Geo Trust Verification     │
+│  · RBAC Authorization & Merchant Isolation                         │
+└───────┬─────────────────────┬─────────────────────┬────────────────┘
+        │                     │                     │
+  ┌─────▼─────┐       ┌───────▼────────┐     ┌──────▼───────┐
+  │  MySQL 8  │       │ OpenAI-Compat  │     │  Map & MCP   │
+  │ (Primary) │       │ DeepSeek/Spark │     │  (Amap API)  │
+  └───────────┘       └────────────────┘     └──────────────┘
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+TourForge/
+├── backend/                # FastAPI backend service
+│   ├── app/
+│   │   ├── api/            # REST & SSE routes (workflows, admin, agent, etc.)
+│   │   ├── agents/         # Multi-turn planning orchestrator
+│   │   ├── core/           # Config, DB, Auth, authenticated crypto
+│   │   ├── models/         # SQLAlchemy 2.0 ORM models
+│   │   └── services/       # Workflow engine, secret config, planner, RAG, map
+│   └── tests/              # Automated tests
+├── frontend/               # React 19 + TypeScript + Vite frontend
+│   └── src/
+│       ├── components/     # UI kit, secret config panel, language toggle
+│       ├── pages/          # Tourist / Merchant / Admin (incl. Workflow Studio)
+│       └── lib/            # API client, Auth, auto-detect i18n
+├── database/               # Authoritative schema (schema.sql)
+├── deploy/                 # Production deployment configs
+├── docker/                 # Docker helper configs
+├── docs/                   # Architecture & secondary development docs
+├── scripts/                # Local dev helper scripts
+├── docker-compose.yml      # One-click Docker deployment
+├── .env.example            # Environment variable template
+├── CONTRIBUTING.md         # Contribution & secondary dev guide
+├── SECURITY.md             # Security policy & secret handling
+└── LICENSE                 # Apache-2.0 License
+```
+
+---
+
+## 🚀 Quick Start
+
+### Option 1: Docker Compose (Recommended)
+
+```bash
+cp .env.example .env
+# Update APP_SECRET and database passwords in .env
+# (LLM & Map API keys can be configured securely via the Admin UI after startup)
+docker compose up --build -d
+```
+
+- Frontend: `http://localhost:5174`
+- Backend API Docs: `http://localhost:8000/docs`
+- Default Admin: `admin` / `admin@2026` (change immediately after first login)
+
+### Option 2: Local Development
+
+```bash
+# 1. Backend (Python 3.10+)
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8012 --reload
+
+# 2. Frontend (Node.js 18+)
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## 📚 Documentation
+
+- [Quick Start](docs/en/01-quick-start.md)
+- [System Architecture](docs/en/02-architecture.md)
+- [Built-in AI Workflow Studio](docs/en/03-workflow-studio.md)
+- [API Keys & Security Model](docs/en/04-api-keys-security.md)
+- [Secondary Development Guide](docs/en/05-development.md)
+- [Production Deployment](docs/en/06-deployment.md)
+- [Contributing Guide](CONTRIBUTING.md) | [Security Policy](SECURITY.md)
+
+---
+
+## 📄 License
+
+Released under the [Apache License 2.0](LICENSE).

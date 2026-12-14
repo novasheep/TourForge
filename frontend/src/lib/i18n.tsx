@@ -1,0 +1,115 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
+
+export type Locale = "zh" | "en"
+
+const STORAGE_KEY = "tourforge_locale"
+
+export function detectSystemLocale(): Locale {
+  if (typeof window === "undefined") return "en"
+  const saved = window.localStorage.getItem(STORAGE_KEY)
+  if (saved === "zh" || saved === "en") return saved
+  const langs = navigator.languages?.length ? navigator.languages : [navigator.language || "en"]
+  const primary = (langs[0] || "en").toLowerCase()
+  return primary.startsWith("zh") ? "zh" : "en"
+}
+
+const MESSAGES: Record<Locale, Record<string, string>> = {
+  zh: {
+    "brand.name": "智游工坊",
+    "brand.subtitle": "TourForge · AI 文旅与工作流平台",
+    "nav.home": "首页",
+    "nav.discover": "发现乡野",
+    "nav.community": "攻略社区",
+    "nav.ai": "AI 旅伴",
+    "nav.itineraries": "我的行程",
+    "nav.admin": "管理后台",
+    "nav.merchant": "经营者工作台",
+    "nav.login": "登录 / 注册",
+    "nav.logout": "退出登录",
+    "lang.switch": "EN",
+    "lang.tooltip": "切换到 English",
+    "admin.workflows": "AI 工作流编排",
+    "admin.workflows.desc": "内置轻量级 DAG 工作流引擎，可视化编排 Prompt、知识检索与大模型节点，无需外部 Dify。",
+    "admin.workflows.new": "新建工作流",
+    "admin.workflows.run": "试运行",
+    "admin.workflows.save": "保存草稿",
+    "admin.workflows.publish": "发布上线",
+    "admin.secrets.title": "API 密钥与外部服务配置",
+    "admin.secrets.badge": "加密存储 · 脱敏展示",
+    "admin.secrets.save": "保存配置",
+    "admin.secrets.reset": "重置输入",
+    "admin.settings": "系统设置",
+    "common.save": "保存",
+    "common.cancel": "取消",
+    "common.delete": "删除",
+    "common.loading": "加载中…",
+  },
+  en: {
+    "brand.name": "TourForge",
+    "brand.subtitle": "TourForge · AI Travel & Workflow Studio",
+    "nav.home": "Home",
+    "nav.discover": "Explore",
+    "nav.community": "Community",
+    "nav.ai": "AI Companion",
+    "nav.itineraries": "Itineraries",
+    "nav.admin": "Admin Console",
+    "nav.merchant": "Merchant Studio",
+    "nav.login": "Sign In",
+    "nav.logout": "Sign Out",
+    "lang.switch": "中文",
+    "lang.tooltip": "Switch to 简体中文",
+    "admin.workflows": "AI Workflow Studio",
+    "admin.workflows.desc": "Built-in lightweight DAG workflow engine for visual Prompt, RAG & LLM orchestration — zero Dify dependency.",
+    "admin.workflows.new": "New Workflow",
+    "admin.workflows.run": "Test Run",
+    "admin.workflows.save": "Save Draft",
+    "admin.workflows.publish": "Publish",
+    "admin.secrets.title": "API Keys & Provider Configuration",
+    "admin.secrets.badge": "Encrypted · Masked",
+    "admin.secrets.save": "Save Config",
+    "admin.secrets.reset": "Reset",
+    "admin.settings": "System Settings",
+    "common.save": "Save",
+    "common.cancel": "Cancel",
+    "common.delete": "Delete",
+    "common.loading": "Loading…",
+  },
+}
+
+interface I18nContextValue {
+  locale: Locale
+  setLocale: (l: Locale) => void
+  toggleLocale: () => void
+  t: (key: string, fallback?: string) => string
+}
+
+const I18nContext = createContext<I18nContextValue>({
+  locale: "en",
+  setLocale: () => {},
+  toggleLocale: () => {},
+  t: (k, fb) => fb ?? k,
+})
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [locale, setLocaleState] = useState<Locale>(detectSystemLocale)
+
+  const setLocale = (next: Locale) => {
+    setLocaleState(next)
+    window.localStorage.setItem(STORAGE_KEY, next)
+  }
+
+  const toggleLocale = () => setLocale(locale === "zh" ? "en" : "zh")
+
+  useEffect(() => {
+    document.documentElement.lang = locale === "zh" ? "zh-CN" : "en"
+    document.title = locale === "zh" ? "TourForge · 智游工坊" : "TourForge · AI Travel & Workflow Platform"
+  }, [locale])
+
+  const t = (key: string, fallback?: string) => MESSAGES[locale][key] ?? fallback ?? key
+
+  return <I18nContext.Provider value={{ locale, setLocale, toggleLocale, t }}>{children}</I18nContext.Provider>
+}
+
+export function useI18n() {
+  return useContext(I18nContext)
+}

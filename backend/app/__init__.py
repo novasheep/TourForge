@@ -1,0 +1,2 @@
+"""Xiangjian Gongsheng backend application."""
+

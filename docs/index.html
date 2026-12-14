@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TourForge · Documentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+      :root {
+        --theme: #42b983;
+        --theme-soft: rgba(66, 185, 131, 0.08);
+        --bg: #ffffff;
+        --sidebar-bg: #ffffff;
+        --text: #2c3e50;
+        --text-strong: #1e293b;
+        --muted: #64748b;
+        --border: #eeeeee;
+        --code-bg: #f8f9fa;
+        --code-border: #ebedf0;
+      }
+      html.dark {
+        --bg: #0f172a;
+        --sidebar-bg: #0f172a;
+        --text: #cbd5e1;
+        --text-strong: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --code-bg: #1e293b;
+        --code-border: #334155;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        min-height: 100vh;
+      }
+      /* Sidebar */
+      aside {
+        width: 280px;
+        flex-shrink: 0;
+        border-right: 1px solid var(--border);
+        background: var(--sidebar-bg);
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .search-wrap {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .search-input {
+        width: 100%;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--text);
+        font-size: 14px;
+      }
+      .search-input::placeholder { color: var(--muted); }
+      .brand-box {
+        padding: 26px 20px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .brand-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: 2.5px solid var(--text-strong);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 20px;
+        color: var(--text-strong);
+        letter-spacing: -1px;
+      }
+      .brand-name {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-strong);
+      }
+      nav { padding: 8px 0 28px; flex: 1; }
+      .nav-group {
+        padding: 12px 22px 4px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-strong);
+      }
+      .nav-item {
+        display: block;
+        padding: 7px 22px 7px 32px;
+        font-size: 14px;
+        color: var(--muted);
+        text-decoration: none;
+        border-right: 2px solid transparent;
+        transition: all 0.15s;
+      }
+      .nav-item:hover { color: var(--theme); }
+      .nav-item.active {
+        color: var(--theme);
+        background: var(--theme-soft);
+        border-right-color: var(--theme);
+        font-weight: 600;
+      }
+      /* Main area */
+      .page-wrap {
+        flex: 1;
+        min-width: 0;
+        position: relative;
+      }
+      .topbar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 86px 0 24px;
+      }
+      .icon-btn {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 8px;
+        height: 32px;
+        padding: 0 10px;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .icon-btn:hover { border-color: var(--theme); color: var(--theme); }
+      .github-corner {
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 20;
+      }
+      .github-corner svg {
+        fill: var(--theme);
+        color: #fff;
+        width: 68px;
+        height: 68px;
+      }
+      main {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 16px 40px 80px;
+        line-height: 1.8;
+        font-size: 15px;
+      }
+      .meta-bar {
+        text-align: right;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      main h1 {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--text-strong);
+        margin: 0 0 20px;
+      }
+      main h2 {
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--text-strong);
+        margin: 34px 0 14px;
+      }
+      main h3 {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text-strong);
+        margin: 24px 0 10px;
+      }
+      main a { color: var(--theme); text-decoration: none; }
+      main a:hover { text-decoration: underline; }
+      main code {
+        background: var(--code-bg);
+        border: 1px solid var(--code-border);
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 0.88em;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      /* macOS-style code block */
+      .code-card {
+        margin: 18px 0;
+        border-radius: 10px;
+        border: 1px solid var(--code-border);
+        background: var(--code-bg);
+        overflow: hidden;
+      }
+      .code-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 14px;
+        border-bottom: 1px solid var(--code-border);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .dots { display: flex; gap: 6px; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+      .dot.r { background: #ff5f56; }
+      .dot.y { background: #ffbd2e; }
+      .dot.g { background: #27c93f; }
+      .code-actions { display: flex; align-items: center; gap: 10px; }
+      .copy-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 12px;
+        padding: 0;
+      }
+      .copy-btn:hover { color: var(--theme); }
+      .code-card pre {
+        margin: 0;
+        padding: 14px 16px;
+        overflow-x: auto;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+      .code-card pre code {
+        border: none;
+        background: transparent;
+        padding: 0;
+      }
+      main table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+      main th, main td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+      main th { background: var(--code-bg); color: var(--text-strong); }
+      main blockquote {
+        margin: 16px 0;
+        padding: 10px 16px;
+        border-left: 3px solid var(--theme);
+        background: var(--theme-soft);
+        color: var(--text);
+        border-radius: 0 6px 6px 0;
+      }
+      @media (max-width: 820px) {
+        body { flex-direction: column; }
+        aside { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+        main { padding: 20px 18px 60px; }
+        .topbar { padding-right: 72px; }
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <div class="search-wrap">
+        <input id="search-input" class="search-input" type="search" placeholder="Search" />
+      </div>
+      <div class="brand-box">
+        <div class="brand-logo">TF</div>
+        <div class="brand-name">TourForge</div>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+
+    <div class="page-wrap">
+      <a class="github-corner" href="https://github.com/novasheep/TourForge" target="_blank" rel="noopener" aria-label="View source on GitHub">
+        <svg viewBox="0 0 250 250" aria-hidden="true">
+          <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
+          <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin:130px 106px;"></path>
+          <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor"></path>
+        </svg>
+      </a>
+
+      <div class="topbar">
+        <button id="theme-btn" class="icon-btn" type="button" title="Toggle theme">☾</button>
+        <button id="lang-btn" class="icon-btn" type="button">中文 ∨</button>
+      </div>
+
+      <main>
+        <div id="meta-bar" class="meta-bar"></div>
+        <article id="content">Loading…</article>
+      </main>
+    </div>
+
+    <script>
+      const SECTIONS = {
+        en: [
+          {
+            group: "Getting Started",
+            items: [
+              { file: "01-quick-start.md", title: "Quick Start" },
+              { file: "02-architecture.md", title: "System Architecture" },
+            ],
+          },
+          {
+            group: "Core Features",
+            items: [
+              { file: "03-workflow-studio.md", title: "AI Workflow Studio" },
+              { file: "04-api-keys-security.md", title: "API Keys & Security" },
+            ],
+          },
+          {
+            group: "Developer Guide",
+            items: [
+              { file: "05-development.md", title: "Secondary Development" },
+              { file: "06-deployment.md", title: "Production Deployment" },
+            ],
+          },
+        ],
+        zh: [
+          {
+            group: "快速开始",
+            items: [
+              { file: "01-quick-start.md", title: "五分钟上手" },
+              { file: "02-architecture.md", title: "系统架构" },
+            ],
+          },
+          {
+            group: "核心能力",
+            items: [
+              { file: "03-workflow-studio.md", title: "AI 工作流编排" },
+              { file: "04-api-keys-security.md", title: "API 密钥与安全" },
+            ],
+          },
+          {
+            group: "二次开发与部署",
+            items: [
+              { file: "05-development.md", title: "二次开发指南" },
+              { file: "06-deployment.md", title: "生产部署指南" },
+            ],
+          },
+        ],
+      };
+
+      function detectLang() {
+        const saved = localStorage.getItem("tourforge_docs_lang");
+        if (saved === "en" || saved === "zh") return saved;
+        return (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+      }
+
+      let lang = detectLang();
+      let activeFile = "01-quick-start.md";
+      let searchQuery = "";
+
+      function enhanceCodeBlocks() {
+        document.querySelectorAll("#content pre").forEach((pre) => {
+          const code = pre.querySelector("code");
+          const raw = code ? code.textContent || "" : pre.textContent || "";
+          const cls = (code && code.className) || "";
+          const langLabel = (cls.match(/language-([a-zA-Z0-9_-]+)/)?.[1] || "Text").toUpperCase();
+
+          const card = document.createElement("div");
+          card.className = "code-card";
+          const head = document.createElement("div");
+          head.className = "code-head";
+          head.innerHTML = `<div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="code-actions"><span>${langLabel}</span><button class="copy-btn" type="button">${lang === "zh" ? "复制" : "Copy"}</button></div>`;
+          const copyBtn = head.querySelector(".copy-btn");
+          copyBtn.onclick = () => {
+            navigator.clipboard.writeText(raw);
+            copyBtn.textContent = lang === "zh" ? "已复制" : "Copied";
+            setTimeout(() => (copyBtn.textContent = lang === "zh" ? "复制" : "Copy"), 1500);
+          };
+          pre.parentNode.insertBefore(card, pre);
+          card.appendChild(head);
+          card.appendChild(pre);
+        });
+      }
+
+      function renderNav() {
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+        document.getElementById("search-input").placeholder = lang === "zh" ? "搜索" : "Search";
+        document.getElementById("lang-btn").textContent = lang === "zh" ? "中文 ∨" : "English ∨";
+        const navEl = document.getElementById("nav");
+        navEl.innerHTML = "";
+        const q = searchQuery.trim().toLowerCase();
+
+        SECTIONS[lang].forEach((sec) => {
+          const items = sec.items.filter((it) => !q || it.title.toLowerCase().includes(q) || sec.group.toLowerCase().includes(q));
+          if (!items.length) return;
+          const g = document.createElement("div");
+          g.className = "nav-group";
+          g.textContent = sec.group;
+          navEl.appendChild(g);
+          items.forEach((item) => {
+            const a = document.createElement("a");
+            a.className = "nav-item" + (item.file === activeFile ? " active" : "");
+            a.href = `#/${lang}/${item.file}`;
+            a.textContent = item.title;
+            a.onclick = (e) => {
+              e.preventDefault();
+              activeFile = item.file;
+              location.hash = `#/${lang}/${item.file}`;
+              loadDoc();
+            };
+            navEl.appendChild(a);
+          });
+        });
+      }
+
+      async function loadDoc() {
+        renderNav();
+        const contentEl = document.getElementById("content");
+        const metaEl = document.getElementById("meta-bar");
+        try {
+          const res = await fetch(`./${lang}/${activeFile}`);
+          if (!res.ok) throw new Error("Not found");
+          const md = await res.text();
+          const chars = md.replace(/\s+/g, "").length;
+          const mins = Math.max(1, Math.ceil(chars / 350));
+          metaEl.textContent = lang === "zh" ? `${chars} 字 | ${mins} 分钟` : `${chars} chars | ${mins} min read`;
+          contentEl.innerHTML = marked.parse(md);
+          enhanceCodeBlocks();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch {
+          metaEl.textContent = "";
+          contentEl.innerHTML = `<p>Failed to load <code>${lang}/${activeFile}</code>.</p>`;
+        }
+      }
+
+      document.getElementById("lang-btn").onclick = () => {
+        lang = lang === "zh" ? "en" : "zh";
+        localStorage.setItem("tourforge_docs_lang", lang);
+        location.hash = `#/${lang}/${activeFile}`;
+        loadDoc();
+      };
+      document.getElementById("theme-btn").onclick = () => {
+        document.documentElement.classList.toggle("dark");
+        localStorage.setItem("tourforge_docs_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+      };
+      document.getElementById("search-input").oninput = (e) => {
+        searchQuery = e.target.value;
+        renderNav();
+      };
+      if (localStorage.getItem("tourforge_docs_theme") === "dark") document.documentElement.classList.add("dark");
+
+      const hash = location.hash.replace(/^#\/?/, "");
+      if (hash.includes("/")) {
+        const [hLang, hFile] = hash.split("/");
+        if (SECTIONS[hLang]) {
+          lang = hLang;
+          if (hFile) activeFile = hFile;
+        }
+      }
+      loadDoc();
+    </script>
+  </body>
+</html>

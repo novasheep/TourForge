@@ -1,0 +1,76 @@
+# TourForge（智游工坊）
+
+<p align="center">
+  <strong>轻量级开源 AI 智能文旅规划、可视化工作流编排与旅行社区平台</strong>
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a> | <strong>简体中文</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License" />
+  <img src="https://img.shields.io/badge/Frontend-React_19_+_TypeScript-61dafb.svg" alt="Frontend" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI_+_SQLAlchemy_2.0-009688.svg" alt="Backend" />
+  <img src="https://img.shields.io/badge/Workflow-Built--in_DAG_Studio-7c3aed.svg" alt="Workflow" />
+  <img src="https://img.shields.io/badge/i18n-自动适配中英文-10b981.svg" alt="i18n" />
+</p>
+
+---
+
+## ✨ 核心特性
+
+- **内置可视化 AI 工作流引擎（零 Dify 依赖）**：在 FastAPI 后端原生实现轻量级 DAG 工作流引擎，管理端内置基于 React Flow 的可视化编排画布，支持 `开始 / 知识检索 / LLM 大模型 / 条件分支 / 模板转换 / 结束` 节点拖拽、连线、在线试运行（逐节点耗时与输出追踪）与版本发布。
+- **在线加密 API 密钥配置中心**：管理员可在「系统设置」界面直接配置 DeepSeek / OpenAI 兼容接口、讯飞星火、高德地图、MinIO 等密钥；服务端基于 `APP_SECRET` 对称认证加密落库，接口永不下发明文，修改即刻热生效并写入审计日志。
+- **AI 旅伴与多约束行程规划**：支持 SSE 真实流式对话、目的地消歧、自研多约束行程优化引擎、可编辑结构化行程与版本管理。
+- **双链路高德地图集成**：站内交互地图（高德 JS API 2.0 + 真实道路 polyline 缓存）+ 专属旅行地图（高德 MCP Server 一键唤端导航）。
+- **国际化自动适配（中/英双语）**：根据用户系统/浏览器语言环境自动切换中文或英文界面，并支持顶部一键手动切换。
+- **三端独立工作空间 & RBAC 权限**：游客端、经营者端（商户数据严格隔离）、系统管理端（工作流编排、知识库、内容审核、算法实验台、审计日志）。
+
+---
+
+## 🚀 快速开始
+
+### 方式一：Docker Compose 一键启动（推荐）
+
+```bash
+cp .env.example .env
+# 修改 .env 中的 APP_SECRET 与数据库密码（其他 API Key 可在启动后通过管理端界面在线加密配置）
+docker compose up --build -d
+```
+
+- 前端界面：`http://localhost:5174`
+- 后端 API 文档：`http://localhost:8000/docs`
+- 默认管理员账号：`admin` / `admin@2026`（首次登录后请立即修改密码）
+
+### 方式二：本地源码开发
+
+```bash
+# 1. 启动后端（Python 3.10+）
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8012 --reload
+
+# 2. 启动前端（Node.js 18+）
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## 📚 文档导航
+
+- [快速开始](docs/zh/01-quick-start.md)
+- [系统架构](docs/zh/02-architecture.md)
+- [内置 AI 工作流编排](docs/zh/03-workflow-studio.md)
+- [API 密钥与安全机制](docs/zh/04-api-keys-security.md)
+- [二次开发指南](docs/zh/05-development.md)
+- [生产部署指南](docs/zh/06-deployment.md)
+- [贡献指南](CONTRIBUTING.md) | [安全策略](SECURITY.md)
+
+---
+
+## 📄 开源协议
+
+本项目基于 [Apache License 2.0](LICENSE) 开源，欢迎个人学习、社区共建与企业级二次开发。

@@ -1,0 +1,56 @@
+# TourForge（智游工坊）—— 一键容器化部署
+#
+# 用法：
+#   1) cp .env.example .env（或启动后在管理端「系统设置 -> API 密钥配置」中在线配置）
+#   2) docker compose up --build -d
+#   3) 访问 http://localhost:5174（前端）  http://localhost:8000/docs（后端 API 文档）
+#
+# 说明：已内置轻量级 AI 工作流引擎与可视化编排画布，无需部署 Dify。
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: tourforge
+      MYSQL_USER: tourforge
+      MYSQL_PASSWORD: tourforge_pass
+      MYSQL_ROOT_PASSWORD: root_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+
+  backend:
+    build:
+      context: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: mysql+pymysql://tourforge:tourforge_pass@mysql:3306/tourforge?charset=utf8mb4
+    depends_on:
+      - mysql
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "5174:80"
+
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ./data/minio:/data
+
+volumes:
+  mysql_data:

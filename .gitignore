@@ -1,0 +1,54 @@
+# ============================================================
+# TourForge（智游工坊）—— Git 忽略规则
+# 目标：不提交任何真实密钥、依赖、构建产物、本地备份与临时文件
+# ============================================================
+
+# ---- 密钥与环境变量（绝不提交真实密钥；保留 .env.example 模板）----
+.env
+.env.*.local
+**/.env
+**/.env.local
+!**/.env.example
+
+# ---- 依赖与构建产物（可现场 npm install / 构建生成）----
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.oxlintcache/
+
+# ---- 本地备份与历史遗留运行时（不入开源仓库）----
+/local_backup/
+/dify/
+/tools/
+/db_xiangjian.sql
+
+# ---- 运行期数据：对象存储、上传、封面、临时文件 ----
+data/minio/
+data/uploads/
+data/generated-covers/
+data/_pid.txt
+data/minio-server.log
+backend/uploads/
+backend/*.db
+
+# ---- 已停用的归档内容 ----
+_archive/
+
+# ---- 编辑器 / 系统 / 本地配置 ----
+.idea/
+.vscode/
+.claude/
+.DS_Store
+.agents
+.postman
+Thumbs.db
+
+# ---- 本地日志与测试夹具 ----
+*.log
+/data/qa/

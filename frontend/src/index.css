@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --brand: oklch(0.52 0.09 158);
+  --brand-dark: oklch(0.34 0.05 158);
+
+  /* 用户门户设计 Token（东方自然美学 + 旅行杂志） */
+  --portal-bg: #faf9f5;
+  --portal-ink: #20352c;
+  --portal-forest: #2e6b52;
+  --portal-sage: #9eb6a4;
+  --portal-warmgray: #777f76;
+  --portal-line: #e6eae3;
+  --portal-clay: #b07a54;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-portal-bg: var(--portal-bg);
+  --color-portal-ink: var(--portal-ink);
+  --color-portal-forest: var(--portal-forest);
+  --color-portal-sage: var(--portal-sage);
+  --color-portal-warmgray: var(--portal-warmgray);
+  --color-portal-line: var(--portal-line);
+  --color-portal-clay: var(--portal-clay);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+  }
+}
+
+/* 高德地图自定义编号 Marker（由高德库注入到组件外，必须是全局样式） */
+.amap-marker-num {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #2e6b52;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(32, 48, 41, 0.3);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.amap-marker-num.active {
+  background: #20352c;
+  transform: scale(1.25);
+  z-index: 200;
+}
+
+/* 高德地图名称标签（景点信息卡片） */
+.amap-name-label {
+  padding: 3px 9px;
+  background: #fff;
+  color: #20352c;
+  border: 1px solid #cfe0d5;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(32, 48, 41, 0.18);
+}
+
+/* 地图浮层控件：白色半透明背景 + 毛玻璃，尽量不遮挡地图 */
+.map-ctrl {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  color: #20352c;
+  box-shadow: 0 2px 8px rgba(32, 48, 41, 0.12);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.map-ctrl:hover {
+  background: rgba(255, 255, 255, 0.88);
+}
+.map-ctrl:disabled {
+  opacity: 0.6;
+}
+
+/* 侧栏历史会话：细而淡的滚动条 */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #e5e5e0 transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #e5e5e0;
+  border-radius: 999px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #d5d5d0;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 聊天输入框：细而浅的滚动条 */
+.composer-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #e6e6e1 transparent;
+}
+.composer-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.composer-scroll::-webkit-scrollbar-thumb {
+  background: #e6e6e1;
+  border-radius: 999px;
+}
+.composer-scroll::-webkit-scrollbar-thumb:hover {
+  background: #d8d8d3;
+}
+.composer-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 消息区滚动条：隐藏（保留滚动能力） */
+.chat-scroll {
+  scrollbar-width: none;
+}
+.chat-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* 门户：细而低对比度的滚动条 */
+.portal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #e6e6e1 transparent;
+}
+.portal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.portal-scroll::-webkit-scrollbar-thumb {
+  background: #e6e6e1;
+  border-radius: 999px;
+}
+.portal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 门户：模块进入视口淡入 */
+@keyframes portal-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.portal-reveal {
+  opacity: 0;
+}
+.portal-reveal.is-visible {
+  animation: portal-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 门户：无真实图片时的精致地形占位 */
+.portal-terrain {
+  background-color: #eef1ea;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(46, 107, 82, 0.06) 0 2px, transparent 2px 26px),
+    radial-gradient(120% 90% at 20% 10%, rgba(158, 182, 164, 0.35), transparent 60%),
+    radial-gradient(90% 80% at 85% 90%, rgba(46, 107, 82, 0.14), transparent 55%);
+}
+
+/* 尊重 prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .portal-reveal {
+    opacity: 1;
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* 门户：尊重键盘焦点 */
+.portal-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(46, 107, 82, 0.28);
+}
+
+/* 背景主题：白（纯净白）——在 :root 之后覆盖 */
+.theme-light {
+  --portal-bg: #ffffff;
+  --portal-line: #ececec;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+}
+
+/* 背景主题：黑（深墨绿黑）——同时覆盖门户与 shadcn 基础 Token */
+.theme-dark {
+  --portal-bg: #141715;
+  --portal-ink: #f0f2ef;
+  --portal-forest: #63b189;
+  --portal-sage: #6f8c7d;
+  --portal-warmgray: #9aa79e;
+  --portal-line: #2a312c;
+  --portal-clay: #c99b73;
+
+  --background: oklch(0.16 0.012 160);
+  --foreground: oklch(0.96 0 0);
+  --card: oklch(0.205 0.012 160);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: oklch(0.205 0.012 160);
+  --popover-foreground: oklch(0.96 0 0);
+  --primary: oklch(0.92 0 0);
+  --primary-foreground: oklch(0.2 0 0);
+  --secondary: oklch(0.26 0.012 160);
+  --secondary-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.26 0.012 160);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.26 0.012 160);
+  --accent-foreground: oklch(0.96 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.6 0.02 160);
+  --brand: #63b189;
+  --brand-dark: #4f9a74;
+}
+
+/* 全局：所有可滚动区域统一为细致、低对比度滚动条（含用户端与管理端） */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e6e6e1 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #e6e6e1;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #d8d8d3;
+}
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+
+/* 个人空间强调元素（按 --space-accent 变色） */
+.space-btn { background: var(--space-accent); color: var(--space-accent-fg); }
+.space-btn:hover { filter: brightness(1.1); }
+.space-text { color: var(--space-accent); }
+.space-border { border-color: var(--space-accent); }
+.space-soft { background: var(--space-accent-soft); color: var(--space-accent); }
+
+/* 个人空间主题选项：选中态 */
+.space-chip-active { border-color: var(--space-accent); background: var(--space-accent-soft); }
+.space-ring-accent { box-shadow: 0 0 0 3px var(--space-accent-soft); }
+
+.space-active-row { border-color: var(--space-accent); background: var(--space-accent-soft); }
+
+/* 个人空间：强调色覆盖（用户在弹窗里 DIY） */
+.space-accent-green { --space-accent: #2e6b52; --space-accent-fg: #fff; --space-accent-soft: rgba(46,107,82,.1); }
+.space-accent-blue { --space-accent: #2563eb; --space-accent-fg: #fff; --space-accent-soft: rgba(37,99,235,.1); }
+.space-accent-graphite { --space-accent: #1f2320; --space-accent-fg: #fff; --space-accent-soft: rgba(31,35,32,.06); }
+.space-accent-amber { --space-accent: #b45309; --space-accent-fg: #fff; --space-accent-soft: rgba(180,83,9,.1); }
+
+
+/* 个人空间：强调色（任意色）+ 派生浅色 */
+:root { --space-accent: #2e6b52; --space-bubble: #e8f3fe; }
+.space-btn { background: var(--space-accent); color: #fff; }
+.space-btn:hover { filter: brightness(1.08); }
+.space-text { color: var(--space-accent); }
+.space-border { border-color: var(--space-accent); }
+.space-soft { background: color-mix(in srgb, var(--space-accent) 12%, transparent); color: var(--space-accent); }
+.space-active-row { border-color: var(--space-accent); background: color-mix(in srgb, var(--space-accent) 8%, transparent); }
+.space-ring-accent { box-shadow: 0 0 0 3px color-mix(in srgb, var(--space-accent) 18%, transparent); }
+.space-input { background: var(--background); }
+.space-chip-active { border-color: var(--space-accent); background: color-mix(in srgb, var(--space-accent) 12%, transparent); }
+.space-bubble { background: var(--space-bubble); }

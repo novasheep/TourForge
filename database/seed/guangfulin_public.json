@@ -1,0 +1,103 @@
+{
+  "destination": {
+    "name": "广富林文化遗址",
+    "panorama_url": "https://pano.gflpark.com/pano/?module=pano",
+    "poi_id": "B0FFF0JR9H",
+    "source_url": "https://www.meet-in-shanghai.net/cn/songjiang-district/guangfulin-cultural-site-128813/",
+    "image": "https://api.meet-in-shanghai.net/dev/file/download?id=1873814506506235905",
+    "description": "位于上海松江的考古遗址与文化游览目的地。可结合文化展示馆、考古遗址展示馆、骨针广场和古建空间了解上海早期聚落与历史。各展馆开放、预约和收费须出行前分别核实，公共区域与展馆政策不可混为一谈。"
+  },
+  "merchants": [
+    {
+      "key": "hilton",
+      "name": "上海松江广富林希尔顿酒店",
+      "type": "hotel",
+      "phone": "021-67898888",
+      "description": "公开官网地址为上海市松江区广轩路1099号，提供住宿及餐饮。入住通常15:00起、退房12:00前，具体以订单规则为准。房价、餐费、房态与预订须直接向酒店查询。",
+      "source_url": "https://www.hilton.com.cn/shanghaisongjiang"
+    },
+    {
+      "key": "zaixiangfu",
+      "name": "上海松江广富林宰相府酒店",
+      "type": "hotel",
+      "phone": "021-67688999",
+      "description": "上海文旅公开资料介绍的遗址周边酒店，地址为广富林路3260弄10号，具有古建及江南园林特色；具体房价、营业和可订状态请联系酒店核实。",
+      "source_url": "https://www.meet-in-shanghai.net/cn/songjiang-district/guangfulin-cultural-site-128813/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "广富林文化展示馆",
+      "type": "culture",
+      "poi_id": "B0H3HRYW4A",
+      "description": "以展示上海历史演变为主题的文化展馆，建筑与富林湖景观相结合。参观需分别确认当日开放、预约与展览收费。",
+      "source": "tourism"
+    },
+    {
+      "name": "广富林文化遗址考古遗址展示馆",
+      "type": "culture",
+      "poi_id": "B0FFK5WXWW",
+      "description": "位于遗址核心保护区一带，以考古发现与历史遗存为主要参观内容。建议与文化展示馆区分安排，不将两个展馆视为同一地点。",
+      "source": "tourism"
+    },
+    {
+      "name": "广富林文化遗址-知也禅寺",
+      "type": "culture",
+      "poi_id": "B0FFH9HV0V",
+      "description": "遗址内的寺院文化空间。参观尊重宗教场所秩序，避免将参观与餐饮服务混为一谈；开放和活动以现场公告为准。",
+      "source": "tourism"
+    },
+    {
+      "name": "广富林文化遗址-骨针广场",
+      "type": "culture",
+      "poi_id": "B0FFKH3E8T",
+      "description": "广富林遗址中的地标广场，可作为文化游览步行停留点，具体通行安排以景区公告为准。",
+      "source": "tourism"
+    },
+    {
+      "name": "朵云书院(广富林店)",
+      "type": "culture",
+      "description": "依托徽派古建的阅读与文化空间，含图书、文创及品茗等功能。地址为广富林路3088弄7号22栋；当前未取得可核对的独立高德坐标，地图不借用遗址中心点。",
+      "address": "上海市松江区广富林路3088弄7号22栋",
+      "source_url": "https://touch.shio.gov.cn/jsp/tjcf_detail_mobile.jsp?id=156&lineId=7"
+    },
+    {
+      "name": "上海松江广富林希尔顿酒店",
+      "type": "homestay",
+      "poi_id": "B0FFK5WBF4",
+      "merchant": "hilton",
+      "description": "富林湖畔的酒店住宿候选。适合有过夜需求且预算允许的旅客；不能用未知房价宣称符合低预算，不入住时不加入必去路线。",
+      "open_time": "官网入住15:00起，退房12:00前；房态及价格待确认",
+      "image": "https://imgp.hilton.com.cn/1600.20210707202736487M1pEieC.jpg",
+      "source_url": "https://www.hilton.com.cn/shanghaisongjiang"
+    },
+    {
+      "name": "厨艺全日餐厅KitchenCraft(松江广富林希尔顿店)",
+      "type": "food",
+      "merchant": "hilton",
+      "description": "酒店官网列出的全日餐厅，供应早餐及午晚餐。当前餐费、散客接待及余位未核实；店内独立坐标未核实，不复制酒店中心坐标。",
+      "address": "上海市松江区广轩路1099号酒店1层",
+      "open_time": "官网早餐06:30–10:15，周末至10:30；午餐12:00–14:30；晚餐17:30–22:00",
+      "image": "https://www.hilton.com/im/en/SHASGHI/15948556/kitchencraft-1.jpg?ch=3750&cw=4812&gravity=NorthWest&impolicy=crop&rh=450&rw=600&xposition=93&yposition=0",
+      "source_url": "https://www.hilton.com.cn/shanghaisongjiang"
+    },
+    {
+      "name": "青雅中餐厅(松江广富林希尔顿店)",
+      "type": "food",
+      "poi_id": "B0HR31KLUT",
+      "merchant": "hilton",
+      "description": "酒店官方餐饮资料中的中餐厅，提供本地风味与粤式菜品，适合作为午餐或晚餐候选。费用与余位待确认，不承诺即时可订。",
+      "open_time": "官网午餐11:00–14:00；晚餐17:00–21:00",
+      "image": "https://www.hilton.com/im/en/SHASGHI/15962876/qing-ya-main-dining-hall3.jpg?ch=3750&cw=4812&gravity=NorthWest&impolicy=crop&rh=450&rw=600&xposition=93&yposition=0",
+      "source_url": "https://www.hilton.com/zh-hans/hotels/shasghi-hilton-shanghai-songjiang-guangfulin/dining/"
+    },
+    {
+      "name": "上海松江广富林宰相府酒店",
+      "type": "homestay",
+      "poi_id": "B0H69DJWXE",
+      "merchant": "zaixiangfu",
+      "description": "遗址旁的新中式酒店候选，可在过夜行程中与希尔顿二选一比较，不应一天安排两次必需入住。房价、入住规则与可订状态待酒店确认。",
+      "source": "tourism"
+    }
+  ]
+}
