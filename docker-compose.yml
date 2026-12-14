@@ -24,6 +24,7 @@ services:
   backend:
     build:
       context: ./backend
+    restart: unless-stopped
     env_file: .env
     environment:
       DATABASE_URL: mysql+pymysql://tourforge:tourforge_pass@mysql:3306/tourforge?charset=utf8mb4
