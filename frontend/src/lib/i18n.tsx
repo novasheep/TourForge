@@ -504,6 +504,50 @@ const ZH_TO_EN: Record<string, string> = {
   "人工确认入库": "Confirm & Ingest",
   "已通过": "Approved",
   "已审核通过": "Approved",
+  // Knowledge Base Chunking & Preview
+  "切分策略与向量化": "Chunking & Vectorize",
+  "查看分段": "Segments",
+  "文档切分策略与本地向量化": "Document Chunking & Local Vectorization",
+  "智能切分": "Smart Chunking",
+  "按段落与句末标点自然边界切分，适合大多数文档": "Split by natural paragraph & sentence boundaries",
+  "按层级切分": "Heading-Based",
+  "按 Markdown 标题层级组织切分，适合结构化长文": "Split by Markdown heading hierarchy",
+  "自定义切分": "Custom Delimiter",
+  "按指定分隔符灵活切分段落": "Split flexibly by custom separator",
+  "最大切分长度（字符）": "Max Chunk Length (chars)",
+  "分段重叠长度（字符）": "Chunk Overlap (chars)",
+  "自定义分隔符": "Custom Separator",
+  "应用策略并重建本地向量索引": "Apply & Rebuild Vector Index",
+  // Workflow Studio defaults & guide
+  "AI 旅行攻略生成": "AI Travel Guide Generator",
+  "结合用户需求、本地文化知识库与已核验行程点位，流式生成结构化旅行攻略。": "Streams structured travel guides using local RAG and verified stops.",
+  "会话标题自动生成": "Auto Session Title",
+  "乡村文化导游问答": "Cultural Guide Q&A",
+  "文化知识检索": "Knowledge Retrieval",
+  "攻略生成 (LLM)": "Guide Generator (LLM)",
+  "点击画布中的任意节点即可编辑其 Prompt、模型参数或变量引用。": "Click any node on the canvas to edit its prompt, model, or variables.",
+  "从节点右侧圆点拖拽到另一节点左侧圆点即可建立连线。": "Drag from a right handle to a left handle to connect nodes.",
+  // Algorithm Lab Metric Definitions
+  "总游玩时长": "Total Duration",
+  "入选资源建议游玩时长之和，不含交通耗时。": "Sum of recommended visit durations (excluding transit).",
+  "文化价值均分": "Avg Culture Score",
+  "入选资源文化价值评分的平均值。": "Average cultural value score of selected resources.",
+  "偏好匹配度": "Preference Match",
+  "资源标签、名称、描述与用户偏好关键词的匹配得分平均值。": "Average keyword match score against user preferences.",
+  "本地带动均分": "Local Impact Score",
+  "入选资源本地带动评分的平均值。": "Average local community impact score.",
+  "长尾资源占比": "Long-Tail Ratio",
+  "路线交通耗时": "Transit Time",
+  "活动场次命中": "Slot Hit Rate",
+  "时间窗覆盖": "Time-Window Coverage",
+  "排程可行": "Schedule Feasible",
+  "排程违规": "Schedule Violations",
+  "是否按时间窗重排": "Time-Window Reordered",
+  "标准约束基线说明": "Constraint Baseline Note",
+  "资源保留率": "Resource Retention",
+  "扰动点数": "Perturbed Stops",
+  // Split text-node fragments
+  "个资源 · 存于对象存储（MinIO）": "assets · Object Storage",
 }
 
 const REGEX_ZH_TO_EN: [RegExp, (...args: string[]) => string][] = [
@@ -520,6 +564,9 @@ const REGEX_ZH_TO_EN: [RegExp, (...args: string[]) => string][] = [
   [/^图库图片（轮播）\((\d+\/\d+)\)$/, (_, n) => `Gallery Images (${n})`],
   [/^按收藏数排序的村落\s*Top\s*(\d+)$/, (_, n) => `Top ${n} by favorites`],
   [/^按日期统计的\s*AI\s*行程生成数量\s*·\s*近\s*(\d+)\s*天共\s*(\d+)\s*条$/, (_, d, n) => `Daily AI itineraries · ${n} in last ${d} days`],
+  [/^已发布\s*v(\d+)$/, (_, v) => `Published v${v}`],
+  [/^分段\s*(\d+)$/, (_, n) => `Segment ${n}`],
+  [/^(\d+)\s*字符$/, (_, n) => `${n} chars`],
 ]
 
 const origTextMap = new WeakMap<Text, string>()
