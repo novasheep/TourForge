@@ -1,6 +1,5 @@
 import { Separator } from "@/components/ui/separator"
 import { SidebarTrigger } from "@/components/ui/sidebar"
-import { LanguageToggle } from "@/components/common/language-toggle"
 
 export function SiteHeader({ title = "运营概览" }: { title?: string }) {
   return (
@@ -9,7 +8,6 @@ export function SiteHeader({ title = "运营概览" }: { title?: string }) {
         <SidebarTrigger className="-ml-1" />
         <Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-4" />
         <h1 className="flex-1 text-base font-medium">{title}</h1>
-        <LanguageToggle />
       </div>
     </header>
   )

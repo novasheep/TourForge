@@ -203,6 +203,10 @@ const ZH_TO_EN: Record<string, string> = {
   "通过": "Approve",
   "新建文档": "New Document",
   "同步到文档知识库": "Sync to Knowledge Base",
+  "会话管理": "Manage Chats",
+  "想去哪里？例如：周末去宏村看徽派建筑": "Where to next? e.g. Beijing Forbidden City or Hongcun",
+  "说说你的旅行想法，例如：周末去东勤村玩一天，预算600元": "Tell me your travel idea, e.g. 2 days in Beijing or Hongcun",
+  "TourForge可能会出错，请核对重要信息。": "TourForge may make mistakes. Please verify important details.",
 }
 
 const origTextMap = new WeakMap<Text, string>()
