@@ -240,7 +240,7 @@ def ensure_seed_data(db: Session) -> None:
 
 def _ensure_featured_destinations(db: Session) -> None:
     """Seed open-source featured destinations: Hongcun (with 3D VR) & Beijing landmarks."""
-    from app.models.vr import ScenicSpot, VRScene, VillageVRConfig
+    from app.models.vr import ScenicSpot, VillageVrConfig, VrScene
 
     # 1. 宏村（安徽黄山黟县）+ 3D VR 云游
     hongcun = db.query(Village).filter(Village.name == "宏村").first()
@@ -313,80 +313,92 @@ def _ensure_featured_destinations(db: Session) -> None:
         )
 
     # Ensure Hongcun 3D VR Config & Scenes
-    if not db.query(VillageVRConfig).filter(VillageVRConfig.village_id == hongcun.id).first():
-        vr_cfg = VillageVRConfig(
+    if not db.query(VillageVrConfig).filter(VillageVrConfig.village_id == hongcun.id).first():
+        s_aerial = VrScene(
             village_id=hongcun.id,
-            enabled=True,
-            default_mode="aerial",
-            aerial_title="宏村 · 徽派水墨 3D 云游",
-            aerial_subtitle="拖拽旋转俯瞰南湖、月沼与徽派马头墙，点击地标进入沉浸式全景视角",
-            origin_lng=117.9896,
-            origin_lat=30.0038,
-        )
-        db.add(vr_cfg)
-        db.flush()
-        s1 = VRScene(
-            village_id=hongcun.id,
-            code="hongcun-nanhu",
-            name="南湖画桥全景",
-            scene_type="panorama",
-            description="立于南湖画桥之上，远眺雷岗山与白墙黛瓦倒影。",
-            is_entry=True,
+            scene_key="hongcun-aerial",
+            title="宏村 · 徽派水墨 3D 俯瞰",
+            scene_type="aerial",
+            render_mode="procedural_3d",
+            category="aerial",
+            description="拖拽旋转俯瞰南湖、月沼与徽派马头墙，点击地标进入沉浸式视角。",
+            longitude=117.9896,
+            latitude=30.0038,
             sort_order=1,
+            is_demo=True,
+            status="active",
         )
-        s2 = VRScene(
+        s_nanhu = VrScene(
             village_id=hongcun.id,
-            code="hongcun-yuezhao",
-            name="月沼古塘全景",
-            scene_type="panorama",
-            description="宏村核心半月形古水塘，四周祠堂与古民居环抱。",
-            is_entry=False,
+            scene_key="hongcun-nanhu",
+            title="南湖画桥",
+            scene_type="ground",
+            render_mode="procedural_3d",
+            category="environment",
+            description="立于南湖画桥之上，远眺雷岗山与白墙黛瓦倒影。",
+            longitude=117.9892,
+            latitude=30.0018,
             sort_order=2,
+            is_demo=True,
+            status="active",
         )
-        db.add_all([s1, s2])
+        s_yuezhao = VrScene(
+            village_id=hongcun.id,
+            scene_key="hongcun-yuezhao",
+            title="月沼古塘",
+            scene_type="ground",
+            render_mode="procedural_3d",
+            category="architecture",
+            description="宏村核心半月形古水塘，四周祠堂与古民居环抱。",
+            longitude=117.9898,
+            latitude=30.0042,
+            sort_order=3,
+            is_demo=True,
+            status="active",
+        )
+        db.add_all([s_aerial, s_nanhu, s_yuezhao])
         db.flush()
+        db.add(
+            VillageVrConfig(
+                village_id=hongcun.id,
+                vr_enabled=True,
+                default_scene_id=s_aerial.id,
+                longitude=117.9896,
+                latitude=30.0038,
+                coordinate_accuracy="scenic_reference",
+                description="宏村 3D VR 云游：沉浸式漫游南湖画桥、月沼与徽派古建。",
+            )
+        )
         db.add_all(
             [
                 ScenicSpot(
                     village_id=hongcun.id,
-                    scene_id=s1.id,
-                    code="spot-nanhu",
                     name="南湖画桥",
-                    category="landmark",
-                    summary="宏村标志性水景与徽派写生胜地。",
-                    world_x=-18.0,
-                    world_y=0.0,
-                    world_z=22.0,
-                    lng=117.9892,
-                    lat=30.0018,
+                    category="environment",
+                    description="宏村标志性水景与徽派写生胜地。",
+                    longitude=117.9892,
+                    latitude=30.0018,
+                    verification_status="verified",
                     sort_order=1,
                 ),
                 ScenicSpot(
                     village_id=hongcun.id,
-                    scene_id=s2.id,
-                    code="spot-yuezhao",
                     name="月沼",
-                    category="culture",
-                    summary="明代半月形古水塘，宏村仿生水系核心。",
-                    world_x=6.0,
-                    world_y=0.0,
-                    world_z=-4.0,
-                    lng=117.9898,
-                    lat=30.0042,
+                    category="architecture",
+                    description="明代半月形古水塘，宏村仿生水系核心。",
+                    longitude=117.9898,
+                    latitude=30.0042,
+                    verification_status="verified",
                     sort_order=2,
                 ),
                 ScenicSpot(
                     village_id=hongcun.id,
-                    scene_id=s2.id,
-                    code="spot-chengzhitang",
                     name="承志堂",
                     category="architecture",
-                    summary="徽州木雕艺术巅峰，素有民间故宫之称。",
-                    world_x=24.0,
-                    world_y=0.0,
-                    world_z=-18.0,
-                    lng=117.9904,
-                    lat=30.0051,
+                    description="徽州木雕艺术巅峰，素有民间故宫之称。",
+                    longitude=117.9904,
+                    latitude=30.0051,
+                    verification_status="verified",
                     sort_order=3,
                 ),
             ]
