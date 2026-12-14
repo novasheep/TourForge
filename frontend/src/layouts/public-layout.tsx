@@ -202,19 +202,19 @@ export default function PublicLayout() {
           </div>
           <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-portal-warmgray">
             <div className="grid gap-2">
-              <span className="text-portal-ink/70">探索</span>
+              <span className="text-portal-ink/70">{t("footer.explore")}</span>
               <Link to="/discover" className="portal-ring rounded transition-colors hover:text-portal-ink">{t("nav.discover")}</Link>
               <Link to="/community" className="portal-ring rounded transition-colors hover:text-portal-ink">{t("nav.community")}</Link>
             </div>
             <div className="grid gap-2">
-              <span className="text-portal-ink/70">服务</span>
-              <Link to="/app/ai" className="portal-ring rounded transition-colors hover:text-portal-ink">AI 旅行规划</Link>
-              <Link to="/app/trips" className="portal-ring rounded transition-colors hover:text-portal-ink">我的行程</Link>
-              <Link to="/app/favorites" className="portal-ring rounded transition-colors hover:text-portal-ink">我的收藏</Link>
+              <span className="text-portal-ink/70">{t("footer.services")}</span>
+              <Link to="/app/ai" className="portal-ring rounded transition-colors hover:text-portal-ink">{t("footer.ai_plan")}</Link>
+              <Link to="/app/trips" className="portal-ring rounded transition-colors hover:text-portal-ink">{t("footer.my_trips")}</Link>
+              <Link to="/app/favorites" className="portal-ring rounded transition-colors hover:text-portal-ink">{t("footer.favorites")}</Link>
             </div>
             <div className="grid gap-2">
-              <span className="text-portal-ink/70">账号</span>
-              <Link to={meTo} className="portal-ring rounded transition-colors hover:text-portal-ink">{auth?.token ? "个人空间" : "登录 / 注册"}</Link>
+              <span className="text-portal-ink/70">{t("footer.account")}</span>
+              <Link to={meTo} className="portal-ring rounded transition-colors hover:text-portal-ink">{auth?.token ? t("nav.itineraries") : t("footer.login")}</Link>
             </div>
           </div>
         </div>

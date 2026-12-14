@@ -32,7 +32,7 @@ export function VRSceneLoader({ state, villageName, backTo, message, progress = 
           )}
         </div>
 
-        <p className="mt-6 text-[11px] font-medium tracking-[0.28em] text-[#8fd0ad]">乡见共生 · VR 云游</p>
+        <p className="mt-6 text-[11px] font-medium tracking-[0.28em] text-[#8fd0ad]">TourForge · 3D VR</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-[30px]">
           {state === "loading" ? `正在构建${villageName}三维场景` : state === "unsupported" ? "当前浏览器无法启动 WebGL" : "VR 场景暂时没有加载成功"}
         </h1>

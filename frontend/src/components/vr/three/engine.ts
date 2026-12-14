@@ -1,7 +1,9 @@
 import * as THREE from "three"
 import type { VrHotspot, VrScene } from "@/lib/vr-api"
 import { buildAerialScene } from "./aerial"
+import { buildBeijingScene } from "./beijing-3d"
 import { buildGroundScene } from "./ground"
+import { buildHongcunScene } from "./hongcun-3d"
 import { buildPanoramaScene } from "./panorama"
 import { disposeObject3D } from "./helpers"
 import type { BuiltScene, CameraSpec, EngineHotspot, HotspotAnchor, ProjectedHotspot } from "./types"
@@ -190,6 +192,10 @@ export class VrEngine {
           onProgress: this.callbacks.onProgress,
           onError: this.callbacks.onError,
         })
+      } else if (sceneData.scene_key.startsWith("beijing-")) {
+        built = buildBeijingScene(sceneData.scene_key, engineHotspots)
+      } else if (sceneData.scene_key.startsWith("hongcun-")) {
+        built = buildHongcunScene(sceneData.scene_key, engineHotspots)
       } else if (sceneData.scene_type === "aerial") {
         built = buildAerialScene(engineHotspots)
       } else {

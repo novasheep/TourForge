@@ -116,7 +116,7 @@ export function SceneInfoPanel({ scene, spot, config, targetScene, onClose, onGo
               </p>
               <p className="flex items-start gap-2">
                 <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-[#8fd0ad]" />
-                它不是罗田村实景。后续导入真实等距柱状全景图后，将数据库 render_mode 切换为 panorama_360 即可复用同一渲染器。
+                支持实时拖拽环视、缩放与热点漫游；后续导入实拍 360° 全景图后，将数据库 render_mode 切换为 panorama_360 即可无缝升级。
               </p>
             </>
           ) : (

@@ -212,20 +212,19 @@ export default function PortalHome() {
       <section className="mx-auto w-full max-w-6xl px-5 py-16 md:px-8 md:py-24">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-medium tracking-wide text-portal-forest">关于{site.site_name}</p>
+            <p className="text-sm font-medium tracking-wide text-portal-forest">{t("home.about.tag")}</p>
             <h2 className="mt-4 text-[28px] leading-snug font-semibold tracking-tight text-balance sm:text-[34px]">
-              让每一段乡村旅行，都被认真对待。
+              {t("home.about.title")}
             </h2>
             <p className="mt-5 text-[16px] leading-8 text-portal-warmgray">
-              我们以 AI 连接真实的乡村资源、文化故事与经营者，帮助旅行者发现问题、规划路线、留下分享；
-              也让更多人看见乡村的价值。东勤村只是起点，系统面向全国不同省市与目的地。
+              {t("home.about.desc")}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 to="/discover"
                 className="portal-ring inline-flex items-center gap-1.5 rounded-full bg-portal-forest px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#245741]"
               >
-                开始探索
+                {t("home.about.explore")}
                 <ArrowRight className="size-4" />
               </Link>
               <Link
@@ -233,7 +232,7 @@ export default function PortalHome() {
                 className="portal-ring inline-flex items-center gap-1.5 rounded-full border border-portal-line px-6 py-3 text-sm font-medium transition-colors hover:bg-portal-forest/8"
               >
                 <Sparkles className="size-4 text-portal-forest" />
-                让 AI 帮我规划
+                {t("home.about.plan")}
               </Link>
             </div>
           </div>

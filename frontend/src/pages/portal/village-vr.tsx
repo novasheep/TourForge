@@ -261,7 +261,7 @@ export default function VillageVrPage() {
     const previousOverflow = document.body.style.overflow
     const previousTitle = document.title
     document.body.style.overflow = "hidden"
-    document.title = data ? `${data.village.name} VR 云游 · 乡见共生` : "VR 云游 · 乡见共生"
+    document.title = data ? `${data.village.name} 3D VR · TourForge` : "3D VR · TourForge"
     const onFullscreenChange = () => setIsFullscreen(!!document.fullscreenElement)
     document.addEventListener("fullscreenchange", onFullscreenChange)
     return () => {
@@ -324,22 +324,22 @@ export default function VillageVrPage() {
   }
 
   if (!Number.isFinite(villageId) || villageId <= 0) {
-    return <VRSceneLoader state="error" villageName="罗田村" backTo="/discover" message="村庄 ID 无效。" />
+    return <VRSceneLoader state="error" villageName="目的地" backTo="/discover" message="目的地 ID 无效。" />
   }
 
   if (!webglSupported) {
-    return <VRSceneLoader state="unsupported" villageName="罗田村" backTo={backTo} />
+    return <VRSceneLoader state="unsupported" villageName="目的地" backTo={backTo} />
   }
 
   if (isLoading) {
-    return <VRSceneLoader state="loading" villageName="罗田村" backTo={backTo} progress={0.35} />
+    return <VRSceneLoader state="loading" villageName="目的地" backTo={backTo} progress={0.35} />
   }
 
   if (isError || !data || !activeScene) {
     return (
       <VRSceneLoader
         state="error"
-        villageName="罗田村"
+        villageName="目的地"
         backTo={backTo}
         message={isError ? readErrorMessage(error) : "该村落尚未配置可用的 VR 场景。"}
         onRetry={() => void refetch()}
@@ -381,7 +381,7 @@ export default function VillageVrPage() {
             </Link>
             <div className="hidden items-center gap-2.5 sm:flex">
               <BrandLogo size={28} className="text-[#b9efd2]" />
-              <span className="text-[15px] font-semibold tracking-tight text-white/92">乡见共生</span>
+              <span className="text-[15px] font-semibold tracking-tight text-white/92">TourForge</span>
               <span className="h-4 w-px bg-white/18" />
             </div>
             <div className="min-w-0">
@@ -455,12 +455,12 @@ export default function VillageVrPage() {
             </span>
             <div className="min-w-0">
               <p className="font-medium text-[#f5ead0]">
-                {activeScene.id === -1 ? "全景引擎自检：程序生成的测试全景" : "这是罗田村三维概念演示，不是实景航拍"}
+                {activeScene.id === -1 ? "全景引擎自检：程序生成的测试全景" : `${data.village.name} 3D 交互式云游`}
               </p>
               <p className="mt-1">
                 {activeScene.id === -1
-                  ? "画面由程序生成，仅用于验证等距柱状投影、拖动环视、FOV 缩放与热点投影；它不是罗田村实景，不能作为真实素材使用。"
-                  : "场景中的建筑体量、街巷比例与地形均为示意；世大夫第、古街、更楼等文字依据安义县人民政府、方志江西等公开资料。拖动环视，滚轮或双指缩放，点击发光热点进入地面节点。"}
+                  ? "画面由程序生成，用于验证等距柱状投影、拖动环视、FOV 缩放与热点投影。"
+                  : `拖动鼠标自由环视 ${data.village.name} 3D 地标场景，滚轮缩放视角，点击发光绿色热点即可切换漫游节点。`}
               </p>
               <div className="mt-2.5 flex flex-wrap items-center gap-3">
                 <button
