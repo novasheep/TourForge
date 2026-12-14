@@ -1,19 +1,30 @@
-# TourForge（智游工坊）
+<p align="center">
+  <img src="docs/assets/logo.svg" width="84" height="84" alt="TourForge Logo" />
+</p>
+
+<h1 align="center">TourForge（智游工坊）</h1>
 
 <p align="center">
-  <strong>轻量级开源 AI 智能文旅规划、可视化工作流编排与旅行社区平台</strong>
+  <em>探索 · 编排 · 智游。</em>
 </p>
 
 <p align="center">
-  <a href="./README.md">English</a> | <strong>简体中文</strong>
+  轻量级开源 AI 智能旅行规划、3D VR 云游与可视化工作流编排平台 —— 零外部 Dify 依赖。
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License" />
-  <img src="https://img.shields.io/badge/Frontend-React_19_+_TypeScript-61dafb.svg" alt="Frontend" />
-  <img src="https://img.shields.io/badge/Backend-FastAPI_+_SQLAlchemy_2.0-009688.svg" alt="Backend" />
-  <img src="https://img.shields.io/badge/Workflow-Built--in_DAG_Studio-7c3aed.svg" alt="Workflow" />
-  <img src="https://img.shields.io/badge/i18n-自动适配中英文-10b981.svg" alt="i18n" />
+  <a href="https://novasheep.github.io/TourForge/"><img src="https://img.shields.io/badge/在线文档-立即查看-42b983?style=flat-square" alt="Docs" /></a>
+  <a href="https://github.com/novasheep/TourForge"><img src="https://img.shields.io/github/stars/novasheep/TourForge?style=flat-square&color=10b981" alt="Stars" /></a>
+  <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square" alt="React 19" />
+  <img src="https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/License-Apache_2.0-f59e0b?style=flat-square" alt="License" />
+</p>
+
+<p align="center">
+  <a href="./README.md">🌐 English</a> ·
+  <a href="docs/zh/01-quick-start.md">快速开始</a> ·
+  <a href="CONTRIBUTING.md">贡献指南</a> ·
+  <a href="SECURITY.md">安全策略</a>
 </p>
 
 ---

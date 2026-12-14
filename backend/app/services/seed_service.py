@@ -239,8 +239,8 @@ def ensure_seed_data(db: Session) -> None:
 
 
 def _ensure_featured_destinations(db: Session) -> None:
-    """Seed open-source featured destinations: Hongcun (with 3D VR) & Beijing landmarks."""
-    from app.models.vr import ScenicSpot, VillageVrConfig, VrScene
+    """Seed open-source featured destinations: Hongcun (with 3D VR) & Beijing (with 3D VR)."""
+    from app.models.vr import ScenicSpot, VillageVrConfig, VrScene, VrSceneHotspot
 
     # 1. 宏村（安徽黄山黟县）+ 3D VR 云游
     hongcun = db.query(Village).filter(Village.name == "宏村").first()
@@ -368,38 +368,45 @@ def _ensure_featured_destinations(db: Session) -> None:
                 description="宏村 3D VR 云游：沉浸式漫游南湖画桥、月沼与徽派古建。",
             )
         )
+        sp_nanhu = ScenicSpot(
+            village_id=hongcun.id,
+            name="南湖画桥",
+            category="environment",
+            description="宏村标志性水景与徽派写生胜地。",
+            longitude=117.9892,
+            latitude=30.0018,
+            verification_status="verified",
+            sort_order=1,
+        )
+        sp_yuezhao = ScenicSpot(
+            village_id=hongcun.id,
+            name="月沼",
+            category="architecture",
+            description="明代半月形古水塘，宏村仿生水系核心。",
+            longitude=117.9898,
+            latitude=30.0042,
+            verification_status="verified",
+            sort_order=2,
+        )
+        sp_czt = ScenicSpot(
+            village_id=hongcun.id,
+            name="承志堂",
+            category="architecture",
+            description="徽州木雕艺术巅峰，素有民间故宫之称。",
+            longitude=117.9904,
+            latitude=30.0051,
+            verification_status="verified",
+            sort_order=3,
+        )
+        db.add_all([sp_nanhu, sp_yuezhao, sp_czt])
+        db.flush()
         db.add_all(
             [
-                ScenicSpot(
-                    village_id=hongcun.id,
-                    name="南湖画桥",
-                    category="environment",
-                    description="宏村标志性水景与徽派写生胜地。",
-                    longitude=117.9892,
-                    latitude=30.0018,
-                    verification_status="verified",
-                    sort_order=1,
-                ),
-                ScenicSpot(
-                    village_id=hongcun.id,
-                    name="月沼",
-                    category="architecture",
-                    description="明代半月形古水塘，宏村仿生水系核心。",
-                    longitude=117.9898,
-                    latitude=30.0042,
-                    verification_status="verified",
-                    sort_order=2,
-                ),
-                ScenicSpot(
-                    village_id=hongcun.id,
-                    name="承志堂",
-                    category="architecture",
-                    description="徽州木雕艺术巅峰，素有民间故宫之称。",
-                    longitude=117.9904,
-                    latitude=30.0051,
-                    verification_status="verified",
-                    sort_order=3,
-                ),
+                VrSceneHotspot(scene_id=s_aerial.id, hotspot_type="scene_nav", label="进入南湖画桥", position_x=-14.0, position_y=3.5, position_z=16.0, target_scene_id=s_nanhu.id, scenic_spot_id=sp_nanhu.id, description="点击漫游南湖画桥 3D 场景", sort_order=1),
+                VrSceneHotspot(scene_id=s_aerial.id, hotspot_type="scene_nav", label="进入月沼古塘", position_x=6.0, position_y=3.5, position_z=-4.0, target_scene_id=s_yuezhao.id, scenic_spot_id=sp_yuezhao.id, description="点击漫游月沼古塘 3D 场景", sort_order=2),
+                VrSceneHotspot(scene_id=s_aerial.id, hotspot_type="spot_info", label="承志堂 · 民间故宫", position_x=18.0, position_y=4.0, position_z=-14.0, scenic_spot_id=sp_czt.id, description="清末徽派木雕建筑巅峰之作", sort_order=3),
+                VrSceneHotspot(scene_id=s_nanhu.id, hotspot_type="scene_nav", label="前往月沼古塘", position_x=12.0, position_y=2.5, position_z=-10.0, target_scene_id=s_yuezhao.id, description="沿水圳步行至月沼", sort_order=1),
+                VrSceneHotspot(scene_id=s_yuezhao.id, hotspot_type="scene_nav", label="返回空中俯瞰", position_x=0.0, position_y=6.0, position_z=0.0, target_scene_id=s_aerial.id, description="回到宏村 3D 俯瞰全景", sort_order=1),
             ]
         )
 
@@ -483,6 +490,95 @@ def _ensure_featured_destinations(db: Session) -> None:
                 source_url="project://tourforge-seed",
                 tags=["北京", "故宫", "天坛", "长城", "indexed:local"],
             )
+        )
+
+    # Ensure Beijing 3D VR Config, Scenes & Interactive Hotspots
+    if not db.query(VillageVrConfig).filter(VillageVrConfig.village_id == beijing.id).first():
+        bj_aerial = VrScene(
+            village_id=beijing.id,
+            scene_key="beijing-axis-aerial",
+            title="北京中轴线 · 3D 云游俯瞰",
+            scene_type="aerial",
+            render_mode="procedural_3d",
+            category="aerial",
+            description="沉浸式 3D 俯瞰北京中轴线，一键漫游故宫博物院、天安门广场、天坛公园与八达岭长城。",
+            longitude=116.397128,
+            latitude=39.916527,
+            sort_order=1,
+            is_demo=True,
+            status="active",
+        )
+        bj_palace = VrScene(
+            village_id=beijing.id,
+            scene_key="beijing-forbidden-city",
+            title="故宫博物院 · 太和殿广场",
+            scene_type="ground",
+            render_mode="procedural_3d",
+            category="architecture",
+            description="红墙黄瓦、金水桥与太和殿中轴对称格局。",
+            longitude=116.397026,
+            latitude=39.918058,
+            sort_order=2,
+            is_demo=True,
+            status="active",
+        )
+        bj_tiantan = VrScene(
+            village_id=beijing.id,
+            scene_key="beijing-temple-of-heaven",
+            title="天坛公园 · 祈年殿",
+            scene_type="ground",
+            render_mode="procedural_3d",
+            category="architecture",
+            description="明清皇家祭天圣地，三重檐攒尖顶建筑美学典范。",
+            longitude=116.410886,
+            latitude=39.881949,
+            sort_order=3,
+            is_demo=True,
+            status="active",
+        )
+        bj_wall = VrScene(
+            village_id=beijing.id,
+            scene_key="beijing-great-wall",
+            title="八达岭长城 · 居庸外镇",
+            scene_type="ground",
+            render_mode="procedural_3d",
+            category="environment",
+            description="蜿蜒于崇山峻岭之巅的明长城精华段。",
+            longitude=116.0169,
+            latitude=40.3598,
+            sort_order=4,
+            is_demo=True,
+            status="active",
+        )
+        db.add_all([bj_aerial, bj_palace, bj_tiantan, bj_wall])
+        db.flush()
+        db.add(
+            VillageVrConfig(
+                village_id=beijing.id,
+                vr_enabled=True,
+                default_scene_id=bj_aerial.id,
+                longitude=116.397128,
+                latitude=39.916527,
+                coordinate_accuracy="scenic_reference",
+                description="北京 3D VR 云游：故宫博物院、天安门广场、天坛公园与八达岭长城。",
+            )
+        )
+        sp_bj1 = ScenicSpot(village_id=beijing.id, name="故宫博物院", category="architecture", description="明清皇家宫殿紫禁城。", longitude=116.397026, latitude=39.918058, verification_status="verified", sort_order=1)
+        sp_bj2 = ScenicSpot(village_id=beijing.id, name="天安门广场", category="village", description="北京中轴线核心地标。", longitude=116.397477, latitude=39.908692, verification_status="verified", sort_order=2)
+        sp_bj3 = ScenicSpot(village_id=beijing.id, name="天坛公园", category="architecture", description="明清皇家祭天祈谷圣地。", longitude=116.410886, latitude=39.881949, verification_status="verified", sort_order=3)
+        sp_bj4 = ScenicSpot(village_id=beijing.id, name="八达岭长城", category="environment", description="万里长城明代精华段。", longitude=116.0169, latitude=40.3598, verification_status="verified", sort_order=4)
+        db.add_all([sp_bj1, sp_bj2, sp_bj3, sp_bj4])
+        db.flush()
+        db.add_all(
+            [
+                VrSceneHotspot(scene_id=bj_aerial.id, hotspot_type="scene_nav", label="进入故宫博物院", position_x=0.0, position_y=4.0, position_z=-6.0, target_scene_id=bj_palace.id, scenic_spot_id=sp_bj1.id, description="点击漫游故宫太和殿广场", sort_order=1),
+                VrSceneHotspot(scene_id=bj_aerial.id, hotspot_type="spot_info", label="天安门广场", position_x=0.0, position_y=3.5, position_z=12.0, scenic_spot_id=sp_bj2.id, description="北京中轴线起点核心广场", sort_order=2),
+                VrSceneHotspot(scene_id=bj_aerial.id, hotspot_type="scene_nav", label="进入天坛祈年殿", position_x=14.0, position_y=4.0, position_z=20.0, target_scene_id=bj_tiantan.id, scenic_spot_id=sp_bj3.id, description="点击漫游天坛祈年殿", sort_order=3),
+                VrSceneHotspot(scene_id=bj_aerial.id, hotspot_type="scene_nav", label="飞往八达岭长城", position_x=-20.0, position_y=5.0, position_z=-22.0, target_scene_id=bj_wall.id, scenic_spot_id=sp_bj4.id, description="点击登临八达岭长城", sort_order=4),
+                VrSceneHotspot(scene_id=bj_palace.id, hotspot_type="scene_nav", label="返回中轴线俯瞰", position_x=0.0, position_y=6.0, position_z=0.0, target_scene_id=bj_aerial.id, description="返回北京中轴线 3D 全景", sort_order=1),
+                VrSceneHotspot(scene_id=bj_tiantan.id, hotspot_type="scene_nav", label="返回中轴线俯瞰", position_x=0.0, position_y=6.0, position_z=0.0, target_scene_id=bj_aerial.id, description="返回北京中轴线 3D 全景", sort_order=1),
+                VrSceneHotspot(scene_id=bj_wall.id, hotspot_type="scene_nav", label="返回中轴线俯瞰", position_x=0.0, position_y=6.0, position_z=0.0, target_scene_id=bj_aerial.id, description="返回北京中轴线 3D 全景", sort_order=1),
+            ]
         )
 
 

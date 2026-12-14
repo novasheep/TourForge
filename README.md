@@ -1,19 +1,30 @@
-# TourForge
+<p align="center">
+  <img src="docs/assets/logo.svg" width="84" height="84" alt="TourForge Logo" />
+</p>
+
+<h1 align="center">TourForge</h1>
 
 <p align="center">
-  <strong>Lightweight Open-Source AI Travel Planning, Visual Workflow Studio &amp; Destination Community Platform</strong>
+  <em>Explore. Orchestrate. Travel.</em>
 </p>
 
 <p align="center">
-  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a>
+  A lightweight open-source AI travel planning, 3D VR cloud tour &amp; visual workflow platform — zero Dify dependency.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License" />
-  <img src="https://img.shields.io/badge/Frontend-React_19_+_TypeScript-61dafb.svg" alt="Frontend" />
-  <img src="https://img.shields.io/badge/Backend-FastAPI_+_SQLAlchemy_2.0-009688.svg" alt="Backend" />
-  <img src="https://img.shields.io/badge/Workflow-Built--in_DAG_Studio-7c3aed.svg" alt="Workflow" />
-  <img src="https://img.shields.io/badge/i18n-Auto_EN_%2F_ZH-10b981.svg" alt="i18n" />
+  <a href="https://novasheep.github.io/TourForge/"><img src="https://img.shields.io/badge/DOCS-VISIT-42b983?style=flat-square" alt="Docs" /></a>
+  <a href="https://github.com/novasheep/TourForge"><img src="https://img.shields.io/github/stars/novasheep/TourForge?style=flat-square&color=10b981" alt="Stars" /></a>
+  <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square" alt="React 19" />
+  <img src="https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/License-Apache_2.0-f59e0b?style=flat-square" alt="License" />
+</p>
+
+<p align="center">
+  <a href="./README.zh-CN.md">🇨🇳 中文</a> ·
+  <a href="docs/en/01-quick-start.md">Quick Start</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a>
 </p>
 
 ---

@@ -275,6 +275,54 @@
       .doc-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--text-strong); }
       .doc-card p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
       .doc-card span { font-size: 12.5px; color: var(--theme); font-weight: 600; }
+      .lang-wrap { position: relative; }
+      .lang-menu {
+        position: absolute;
+        top: 36px;
+        right: 0;
+        min-width: 96px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        padding: 4px;
+        display: none;
+        z-index: 40;
+      }
+      .lang-menu.open { display: block; }
+      .lang-opt {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: none;
+        background: transparent;
+        color: var(--text);
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .lang-opt:hover { background: var(--code-bg); }
+      .lang-opt.active { background: var(--theme-soft); color: var(--theme); font-weight: 600; }
+      .pager {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .pager-btn {
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        padding: 6px 0;
+        text-align: left;
+      }
+      .pager-btn.next { text-align: right; margin-left: auto; }
+      .pager-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+      .pager-title { font-size: 17px; font-weight: 700; color: var(--text-strong); }
+      .pager-btn:hover .pager-title { color: var(--theme); }
       @media (max-width: 820px) {
         body { flex-direction: column; }
         aside { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
@@ -289,7 +337,7 @@
         <input id="search-input" class="search-input" type="search" placeholder="Search" />
       </div>
       <div class="brand-box">
-        <div class="brand-logo">TF</div>
+        <img src="./assets/logo.svg" alt="TourForge" width="48" height="48" />
         <div class="brand-name">TourForge</div>
       </div>
       <nav id="nav"></nav>
@@ -307,12 +355,19 @@
 
       <div class="topbar">
         <button id="theme-btn" class="icon-btn" type="button" title="Toggle theme">☾</button>
-        <button id="lang-btn" class="icon-btn" type="button">中文 ∨</button>
+        <div class="lang-wrap">
+          <button id="lang-btn" class="icon-btn" type="button">中文 ∨</button>
+          <div id="lang-menu" class="lang-menu">
+            <button class="lang-opt" data-lang="zh" type="button">中文</button>
+            <button class="lang-opt" data-lang="en" type="button">English</button>
+          </div>
+        </div>
       </div>
 
       <main>
         <div id="meta-bar" class="meta-bar"></div>
         <article id="content">Loading…</article>
+        <div id="pager" class="pager"></div>
       </main>
     </div>
 
@@ -401,7 +456,7 @@
             ];
         return `
           <div class="hero">
-            <div class="hero-title"><span class="brand-logo" style="width:40px;height:40px;font-size:18px;">TF</span> TourForge</div>
+            <div class="hero-title"><img src="./assets/logo.svg" alt="TourForge" width="42" height="42" /> TourForge</div>
             <div class="hero-tagline">${isZh ? "轻量级开源 AI 文旅规划与可视化工作流平台" : "Lightweight Open-Source AI Travel & Visual Workflow Studio"}</div>
             <div class="hero-badges">
               <img src="https://img.shields.io/github/stars/novasheep/TourForge?style=flat-square&color=42b983" alt="stars" />
@@ -478,8 +533,35 @@
         });
       }
 
+      function renderPager() {
+        const flat = SECTIONS[lang].flatMap((s) => s.items);
+        const idx = flat.findIndex((x) => x.file === activeFile);
+        const prev = idx > 0 ? flat[idx - 1] : null;
+        const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null;
+        const pagerEl = document.getElementById("pager");
+        pagerEl.innerHTML = "";
+        if (prev) {
+          const b = document.createElement("button");
+          b.className = "pager-btn prev";
+          b.innerHTML = `<span class="pager-label">‹ ${lang === "zh" ? "上一章节" : "Previous"}</span><span class="pager-title">${prev.title}</span>`;
+          b.onclick = () => { activeFile = prev.file; location.hash = `#/${lang}/${activeFile}`; loadDoc(); };
+          pagerEl.appendChild(b);
+        }
+        if (next) {
+          const b = document.createElement("button");
+          b.className = "pager-btn next";
+          b.innerHTML = `<span class="pager-label">${lang === "zh" ? "下一章节" : "Next"} ›</span><span class="pager-title">${next.title}</span>`;
+          b.onclick = () => { activeFile = next.file; location.hash = `#/${lang}/${activeFile}`; loadDoc(); };
+          pagerEl.appendChild(b);
+        }
+      }
+
       async function loadDoc() {
         renderNav();
+        renderPager();
+        document.querySelectorAll(".lang-opt").forEach((el) => {
+          el.classList.toggle("active", el.getAttribute("data-lang") === lang);
+        });
         const contentEl = document.getElementById("content");
         const metaEl = document.getElementById("meta-bar");
         if (activeFile === "HOME") {
@@ -510,12 +592,21 @@
         }
       }
 
-      document.getElementById("lang-btn").onclick = () => {
-        lang = lang === "zh" ? "en" : "zh";
-        localStorage.setItem("tourforge_docs_lang", lang);
-        location.hash = `#/${lang}/${activeFile}`;
-        loadDoc();
+      const langMenu = document.getElementById("lang-menu");
+      document.getElementById("lang-btn").onclick = (e) => {
+        e.stopPropagation();
+        langMenu.classList.toggle("open");
       };
+      document.querySelectorAll(".lang-opt").forEach((el) => {
+        el.onclick = () => {
+          lang = el.getAttribute("data-lang");
+          localStorage.setItem("tourforge_docs_lang", lang);
+          langMenu.classList.remove("open");
+          location.hash = `#/${lang}/${activeFile}`;
+          loadDoc();
+        };
+      });
+      document.addEventListener("click", () => langMenu.classList.remove("open"));
       document.getElementById("theme-btn").onclick = () => {
         document.documentElement.classList.toggle("dark");
         localStorage.setItem("tourforge_docs_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
