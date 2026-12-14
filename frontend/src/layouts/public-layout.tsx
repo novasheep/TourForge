@@ -12,7 +12,7 @@ import { useThemeClass } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 import { useI18n } from "@/lib/i18n"
-import { Globe } from "lucide-react"
+import { LanguageMenuRow } from "@/components/common/language-menu-row"
 
 const NAV: { to: string; key: string; end?: boolean }[] = [
   { to: "/", key: "nav.home", end: true },
@@ -22,7 +22,7 @@ const NAV: { to: string; key: string; end?: boolean }[] = [
 
 /** 公开旅行门户布局：顶部导航（移动端收纳为菜单）+ 内容 + 页脚。 */
 export default function PublicLayout() {
-  const { t, locale, toggleLocale } = useI18n()
+  const { t, locale } = useI18n()
   const { auth, logout } = useAuth()
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -143,9 +143,7 @@ export default function PublicLayout() {
                     </Link>
                   </DropdownMenuItem>
                 )}
-                <DropdownMenuItem onClick={toggleLocale}>
-                  <Globe className="size-4" /> {locale === "zh" ? "语言：中文（切换 English）" : "Language: English (切换中文)"}
-                </DropdownMenuItem>
+                <LanguageMenuRow />
                 {auth?.token && (
                   <DropdownMenuItem
                     className="text-destructive"

@@ -5,8 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { SpaceAppearanceDialog } from "@/components/user/space-appearance-dialog"
 import { useAuth } from "@/lib/auth"
-import { useI18n } from "@/lib/i18n"
-import { Globe } from "lucide-react"
+import { LanguageMenuRow } from "@/components/common/language-menu-row"
 import { cn } from "@/lib/utils"
 
 /** 点击头像时的圆形预览弹窗（其他位置的头像都用这个）。 */
@@ -46,7 +45,6 @@ export function AvatarPreview({
  */
 export function SidebarUser({ onTrash, onManage, compact = false }: { onTrash?: () => void; onManage?: () => void; compact?: boolean }) {
   const { auth, logout } = useAuth()
-  const { locale, toggleLocale } = useI18n()
   const [open, setOpen] = useState(false)
   const [preview, setPreview] = useState(false)
   const [appearanceOpen, setAppearanceOpen] = useState(false)
@@ -144,15 +142,7 @@ export function SidebarUser({ onTrash, onManage, compact = false }: { onTrash?: 
             <Palette className="size-4" /> 外观主题
             <ChevronRight className="text-muted-foreground ml-auto size-4" />
           </button>
-          <button
-            onClick={() => {
-              toggleLocale()
-              setOpen(false)
-            }}
-            className="hover:bg-muted flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm"
-          >
-            <Globe className="size-4" /> {locale === "zh" ? "语言：中文（切换 English）" : "Language: English (切换中文)"}
-          </button>
+          <LanguageMenuRow />
           <div className="my-1 border-t" />
           {loggedIn ? (
             <button

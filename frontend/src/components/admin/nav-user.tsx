@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom"
-import { ChevronsUpDown, Globe, Home, LogOut, UserRound } from "lucide-react"
-import { useI18n } from "@/lib/i18n"
+import { ChevronsUpDown, Home, LogOut, UserRound } from "lucide-react"
+import { LanguageMenuRow } from "@/components/common/language-menu-row"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -15,7 +15,6 @@ import { USER_ROLE, label } from "@/lib/dict"
 
 export function NavUser() {
   const { auth, logout } = useAuth()
-  const { locale, toggleLocale } = useI18n()
   const navigate = useNavigate()
   const name = auth?.name || auth?.username || "未登录"
   const roleName = label(USER_ROLE, auth?.role || "admin", auth?.role || "系统管理员")
@@ -48,9 +47,7 @@ export function NavUser() {
         <DropdownMenuItem onClick={() => navigate("/")}>
           <Home className="size-4" /> 返回用户端
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={toggleLocale}>
-          <Globe className="size-4" /> {locale === "zh" ? "语言：中文（切换 English）" : "Language: English (切换中文)"}
-        </DropdownMenuItem>
+        <LanguageMenuRow />
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={() => {

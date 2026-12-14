@@ -3,7 +3,7 @@ import { useSiteConfig } from "@/lib/site-config"
 /**
  * TourForge 品牌标识：
  * - 若管理员在「系统设置 -> 站点信息」配置了 site_logo_url，则全站自动展示自定义 Logo；
- * - 否则展示 TourForge 翡翠绿渐变指南针徽标。
+ * - 否则展示 TourForge 绿色圆形 T 路径与星芒矢量图标。
  */
 export function BrandLogo({ className, size = 32 }: { className?: string; size?: number }) {
   const site = useSiteConfig() as { site_name?: string; site_logo_url?: string }
@@ -14,13 +14,13 @@ export function BrandLogo({ className, size = 32 }: { className?: string; size?:
         alt={site.site_name || "TourForge"}
         width={size}
         height={size}
-        className={`rounded-lg object-cover ${className || ""}`}
+        className={`rounded-full object-cover ${className || ""}`}
       />
     )
   }
   return (
     <svg
-      viewBox="0 0 96 96"
+      viewBox="0 0 100 100"
       width={size}
       height={size}
       className={className}
@@ -28,17 +28,14 @@ export function BrandLogo({ className, size = 32 }: { className?: string; size?:
       aria-label={site?.site_name || "TourForge"}
       role="img"
     >
-      <defs>
-        <linearGradient id="tf-brand-grad" x1="12" y1="8" x2="84" y2="88" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#10b981" />
-          <stop offset="100%" stopColor="#047857" />
-        </linearGradient>
-      </defs>
-      <rect x="6" y="6" width="84" height="84" rx="22" fill="url(#tf-brand-grad)" />
-      <circle cx="48" cy="48" r="28" stroke="#ffffff" strokeWidth="3.5" strokeOpacity="0.9" />
-      <path d="M62 34L52.5 52.5L34 62L43.5 43.5L62 34Z" fill="#ffffff" />
-      <circle cx="48" cy="48" r="3.5" fill="#047857" />
-      <path d="M48 16V21M48 75V80M16 48H21M75 48H80" stroke="#ffffff" strokeWidth="3.2" strokeLinecap="round" strokeOpacity="0.85" />
+      <circle cx="50" cy="50" r="46" fill="#008955" />
+      <rect x="18" y="31" width="46" height="12.5" rx="6.25" fill="#ffffff" />
+      <rect x="35" y="40" width="12.5" height="30" rx="4" fill="#ffffff" />
+      <path
+        d="M16 78 C28 60, 56 60, 74 51 C82 47, 83 39, 77 35 C87 40, 88 53, 75 61 C58 70, 35 71, 22 86 Z"
+        fill="#ffffff"
+      />
+      <path d="M72 19 L74.4 24.6 L80 27 L74.4 29.4 L72 35 L69.6 29.4 L64 27 L69.6 24.6 Z" fill="#ffffff" />
     </svg>
   )
 }

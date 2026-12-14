@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" width="84" height="84" alt="TourForge Logo" />
+  <img src="docs/assets/logo-wordmark.png" width="320" alt="TourForge" />
 </p>
-
-<h1 align="center">TourForge</h1>
 
 <p align="center">
   <em>Explore. Orchestrate. Travel.</em>
