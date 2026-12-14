@@ -2,7 +2,8 @@
 FROM node:20-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+ARG NPM_REGISTRY=https://registry.npmmirror.com
+RUN npm config set registry ${NPM_REGISTRY} && npm ci --no-audit --no-fund
 COPY . .
 # 生产环境 API 走同域 /api（由 nginx 反代到后端）
 ENV VITE_API_BASE_URL=/api
