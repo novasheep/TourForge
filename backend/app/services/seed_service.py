@@ -308,7 +308,6 @@ def _ensure_featured_destinations(db: Session) -> None:
                 content="宏村始建于南宋绍兴年间，全村按牛形仿生学规划布局：雷岗山为牛头，参天古树为牛角，民居为牛身，月沼为牛胃，南湖为牛肚，水圳九曲十弯穿户而过，是中国古代村落规划的杰作。",
                 source_url="project://tourforge-seed",
                 tags=["宏村", "徽派建筑", "世界遗产", "indexed:local"],
-                verification_status="verified",
             )
         )
 
@@ -483,7 +482,6 @@ def _ensure_featured_destinations(db: Session) -> None:
                 content="北京中轴线全长约 7.8 公里，南起永定门，经天坛、天安门广场、故宫博物院、景山至钟鼓楼，展现了中国传统都城规划「择中立国」的礼制秩序。",
                 source_url="project://tourforge-seed",
                 tags=["北京", "故宫", "天坛", "长城", "indexed:local"],
-                verification_status="verified",
             )
         )
 
