@@ -20,6 +20,7 @@
 
 <p align="center">
   <a href="./README.md">🌐 English</a> ·
+  <a href="https://novasheep.github.io/TourForge/">📖 在线文档</a> ·
   <a href="docs/zh/01-quick-start.md">快速开始</a> ·
   <a href="CONTRIBUTING.md">贡献指南</a> ·
   <a href="SECURITY.md">安全策略</a>
@@ -77,6 +78,12 @@ npm run dev
 - [二次开发指南](docs/zh/05-development.md)
 - [生产部署指南](docs/zh/06-deployment.md)
 - [贡献指南](CONTRIBUTING.md) | [安全策略](SECURITY.md)
+
+---
+
+## ⭐ Star 趋势
+
+[![Star History Chart](https://api.star-history.com/svg?repos=novasheep/TourForge&type=Date)](https://star-history.com/#novasheep/TourForge&Date)
 
 ---
 
