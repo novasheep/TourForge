@@ -235,7 +235,22 @@ def ensure_seed_data(db: Session) -> None:
     _ensure_panorama_pilot_village(db)
     ensure_luotian_vr_seed(db)
     _ensure_featured_destinations(db)
+    _ensure_default_cover_images(db)
     db.commit()
+
+
+def _ensure_default_cover_images(db: Session) -> None:
+    """Populate high-resolution Unsplash cover photos for destinations missing a cover image."""
+    defaults = {
+        "北京": "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=80",
+        "宏村": "https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=1200&q=80",
+        "蜀马村": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
+        "东勤村": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
+    }
+    for name, url in defaults.items():
+        v = db.query(Village).filter(Village.name == name).first()
+        if v and not (v.cover_image_url or "").strip():
+            v.cover_image_url = url
 
 
 def _ensure_featured_destinations(db: Session) -> None:
