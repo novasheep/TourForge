@@ -246,10 +246,11 @@ def _ensure_default_cover_images(db: Session) -> None:
         "宏村": "https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=1200&q=80",
         "蜀马村": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80",
         "东勤村": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
+        "罗田村": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80",
     }
     for name, url in defaults.items():
         v = db.query(Village).filter(Village.name == name).first()
-        if v and not (v.cover_image_url or "").strip():
+        if v and (not (v.cover_image_url or "").strip() or v.cover_image_url.startswith("/images/luotian-cover")):
             v.cover_image_url = url
 
 
