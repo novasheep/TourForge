@@ -30,6 +30,13 @@
         --code-border: #334155;
       }
       * { box-sizing: border-box; }
+      html, body, aside {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      html::-webkit-scrollbar, body::-webkit-scrollbar, aside::-webkit-scrollbar {
+        display: none;
+      }
       body {
         margin: 0;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -265,28 +272,31 @@
       }
       .sidebar-toggle {
         position: fixed;
-        left: 14px;
-        bottom: 14px;
+        left: 12px;
+        bottom: 12px;
         z-index: 30;
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
         border-radius: 6px;
-        border: 1px solid var(--border);
-        background: var(--bg);
+        border: none;
+        background: transparent;
         color: var(--theme);
         cursor: pointer;
-        font-size: 16px;
+        font-size: 18px;
         display: flex;
         align-items: center;
         justify-content: center;
       }
+      .sidebar-toggle:hover { background: var(--theme-soft); }
       body.sidebar-collapsed aside { display: none; }
       .hero { text-align: center; padding: 12px 0 24px; }
       .hero-title { display: inline-flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 800; color: var(--text-strong); }
       .hero-tagline { color: var(--muted); font-size: 14px; margin: 10px 0 16px; }
       .hero-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
       .hero-callout { text-align: left; padding: 12px 16px; border-left: 3px solid var(--theme); background: var(--theme-soft); border-radius: 0 6px 6px 0; font-size: 14px; margin: 0 0 28px; }
-      .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 16px 0 32px; }
+      .card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 16px 0 32px; }
+      @media (max-width: 960px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 560px) { .card-grid { grid-template-columns: 1fr; } }
       .doc-card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: var(--bg); transition: border-color 0.15s, transform 0.15s; cursor: pointer; text-align: left; }
       .doc-card:hover { border-color: var(--theme); transform: translateY(-2px); }
       .doc-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--text-strong); }
