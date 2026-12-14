@@ -121,23 +121,39 @@
         display: flex;
         justify-content: flex-end;
         align-items: center;
-        gap: 10px;
-        padding: 14px 86px 0 24px;
+        gap: 12px;
+        padding: 16px 92px 0 24px;
       }
-      .icon-btn {
-        border: 1px solid var(--border);
-        background: var(--bg);
-        color: var(--text);
-        border-radius: 8px;
-        height: 32px;
-        padding: 0 10px;
-        font-size: 13px;
+      .theme-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
-        gap: 4px;
+        justify-content: center;
       }
-      .icon-btn:hover { border-color: var(--theme); color: var(--theme); }
+      .theme-btn:hover { color: var(--text-strong); background: var(--code-bg); }
+      .lang-select {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--theme);
+        border-radius: 6px;
+        height: 30px;
+        padding: 0 24px 0 10px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        outline: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2342b983' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 8px center;
+      }
+      .lang-select:hover, .lang-select:focus { border-color: var(--theme); }
       .github-corner {
         position: fixed;
         top: 0;
@@ -354,14 +370,13 @@
       </a>
 
       <div class="topbar">
-        <button id="theme-btn" class="icon-btn" type="button" title="Toggle theme">☾</button>
-        <div class="lang-wrap">
-          <button id="lang-btn" class="icon-btn" type="button">中文 ∨</button>
-          <div id="lang-menu" class="lang-menu">
-            <button class="lang-opt" data-lang="zh" type="button">中文</button>
-            <button class="lang-opt" data-lang="en" type="button">English</button>
-          </div>
-        </div>
+        <button id="theme-btn" class="theme-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="en">English</option>
+        </select>
       </div>
 
       <main>
@@ -503,7 +518,7 @@
       function renderNav() {
         document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
         document.getElementById("search-input").placeholder = lang === "zh" ? "搜索" : "Search";
-        document.getElementById("lang-btn").textContent = lang === "zh" ? "中文 ∨" : "English ∨";
+        document.getElementById("lang-select").value = lang;
         const navEl = document.getElementById("nav");
         navEl.innerHTML = "";
         const q = searchQuery.trim().toLowerCase();
@@ -592,21 +607,12 @@
         }
       }
 
-      const langMenu = document.getElementById("lang-menu");
-      document.getElementById("lang-btn").onclick = (e) => {
-        e.stopPropagation();
-        langMenu.classList.toggle("open");
+      document.getElementById("lang-select").onchange = (e) => {
+        lang = e.target.value;
+        localStorage.setItem("tourforge_docs_lang", lang);
+        location.hash = `#/${lang}/${activeFile}`;
+        loadDoc();
       };
-      document.querySelectorAll(".lang-opt").forEach((el) => {
-        el.onclick = () => {
-          lang = el.getAttribute("data-lang");
-          localStorage.setItem("tourforge_docs_lang", lang);
-          langMenu.classList.remove("open");
-          location.hash = `#/${lang}/${activeFile}`;
-          loadDoc();
-        };
-      });
-      document.addEventListener("click", () => langMenu.classList.remove("open"));
       document.getElementById("theme-btn").onclick = () => {
         document.documentElement.classList.toggle("dark");
         localStorage.setItem("tourforge_docs_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
