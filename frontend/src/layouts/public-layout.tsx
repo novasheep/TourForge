@@ -12,7 +12,7 @@ import { useThemeClass } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 import { useI18n } from "@/lib/i18n"
-import { LanguageToggle } from "@/components/common/language-toggle"
+import { Globe } from "lucide-react"
 
 const NAV: { to: string; key: string; end?: boolean }[] = [
   { to: "/", key: "nav.home", end: true },
@@ -22,7 +22,7 @@ const NAV: { to: string; key: string; end?: boolean }[] = [
 
 /** 公开旅行门户布局：顶部导航（移动端收纳为菜单）+ 内容 + 页脚。 */
 export default function PublicLayout() {
-  const { t } = useI18n()
+  const { t, locale, toggleLocale } = useI18n()
   const { auth, logout } = useAuth()
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -98,7 +98,6 @@ export default function PublicLayout() {
               <Sparkles className="size-4" />
               {t("nav.ai")}
             </Link>
-            <LanguageToggle className={transparent ? "text-white hover:bg-white/15" : ""} />
             <ThemeSwitcher light={transparent} />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -127,23 +126,26 @@ export default function PublicLayout() {
                 </div>}
                 <DropdownMenuItem asChild>
                   <Link to={auth?.token ? "/app/profile" : "/login"}>
-                    <UserRound className="size-4" /> {auth?.token ? "个人主页" : "登录 / 注册"}
+                    <UserRound className="size-4" /> {auth?.token ? (locale === "zh" ? "个人主页" : "Profile") : t("footer.login")}
                   </Link>
                 </DropdownMenuItem>
                 {auth?.token && (
                   <DropdownMenuItem asChild>
                     <Link to="/app/profile">
-                      <LayoutGrid className="size-4" /> 我的管理
+                      <LayoutGrid className="size-4" /> {locale === "zh" ? "我的管理" : "Workspace"}
                     </Link>
                   </DropdownMenuItem>
                 )}
                 {isAdmin && (
                   <DropdownMenuItem asChild>
                     <Link to="/admin">
-                      <ShieldCheck className="size-4" /> 管理端
+                      <ShieldCheck className="size-4" /> {t("nav.admin")}
                     </Link>
                   </DropdownMenuItem>
                 )}
+                <DropdownMenuItem onClick={toggleLocale}>
+                  <Globe className="size-4" /> {locale === "zh" ? "语言：中文（切换 English）" : "Language: English (切换中文)"}
+                </DropdownMenuItem>
                 {auth?.token && (
                   <DropdownMenuItem
                     className="text-destructive"
@@ -152,7 +154,7 @@ export default function PublicLayout() {
                       navigate("/")
                     }}
                   >
-                    <LogOut className="size-4" /> 退出登录
+                    <LogOut className="size-4" /> {t("nav.logout")}
                   </DropdownMenuItem>
                 )}
               </DropdownMenuContent>
