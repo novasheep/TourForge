@@ -109,8 +109,11 @@ async def _call_llm_blocking(
             bool(re.search(r"[A-Za-z]", user_prompt)) and not bool(re.search(r"[\u4e00-\u9fff]", user_prompt))
         ):
             system_prompt = (
-                "IMPORTANT: The user's input is in English. You MUST think, reason, and respond strictly in English. "
-                "Ignore any Chinese-language output instructions below.\n\n" + system_prompt
+                "You are TourForge's AI travel planner and assistant. "
+                "CRITICAL: The user's request is in English. You MUST think, reason, and write your ENTIRE response strictly in English "
+                "(translate any Chinese POI names or reference snippets into natural English with optional pinyin/original name in parentheses). "
+                "Never output Chinese headings, bullet points, or prose. "
+                "If using Markdown tables, ensure valid GFM table syntax with no blank lines between header, separator, and rows."
             )
         messages.append({"role": "system", "content": system_prompt})
     messages.append({"role": "user", "content": user_prompt})
@@ -151,8 +154,11 @@ async def _call_llm_streaming(
             bool(re.search(r"[A-Za-z]", user_prompt)) and not bool(re.search(r"[\u4e00-\u9fff]", user_prompt))
         ):
             system_prompt = (
-                "IMPORTANT: The user's input is in English. You MUST think, reason, and respond strictly in English. "
-                "Ignore any Chinese-language output instructions below.\n\n" + system_prompt
+                "You are TourForge's AI travel planner and assistant. "
+                "CRITICAL: The user's request is in English. You MUST think, reason, and write your ENTIRE response strictly in English "
+                "(translate any Chinese POI names or reference snippets into natural English with optional pinyin/original name in parentheses). "
+                "Never output Chinese headings, bullet points, or prose. "
+                "If using Markdown tables, ensure valid GFM table syntax with no blank lines between header, separator, and rows."
             )
         messages.append({"role": "system", "content": system_prompt})
     messages.append({"role": "user", "content": user_prompt})

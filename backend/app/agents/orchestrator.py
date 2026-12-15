@@ -366,8 +366,13 @@ class XiangjianAgent:
                 )
                 if self.dify.workflow_enabled():
                     lang_rule = _language_directive(effective_message)
+                    rules_block = (
+                        "\nPlanning rules: Select stops based on user needs. Do not fabricate ticket prices or opening hours; mark unverified details as 'to be verified'. Use valid GFM Markdown tables (no blank lines between header and separator)."
+                        if _is_english_query(effective_message)
+                        else "\n" + HOSPITALITY_RULES + "\n规划约束：参考材料不是固定安排，以用户需求选择。没有官方票价证据时不得给门票金额（包括所谓参考票价）；营业、预约未知就写待核实。餐饮住宿仅列预算预留，不冒充实际报价。"
+                    )
                     async for kind, text in self.dify.stream_travel_workflow(
-                        message=effective_message + "\n" + HOSPITALITY_RULES + "\n规划约束：参考材料不是固定安排，以用户需求选择。没有官方票价证据时不得给门票金额（包括所谓参考票价）；营业、预约未知就写待核实。餐饮住宿仅列预算预留，不冒充实际报价。" + lang_rule,
+                        message=effective_message + rules_block + lang_rule,
                         session_id=session.id,
                         guest_id=request.guest_id or "",
                         village_id=0,
@@ -457,8 +462,13 @@ class XiangjianAgent:
 
                 if self.dify.workflow_enabled():
                     lang_rule = _language_directive(effective_message)
+                    rules_block = (
+                        "\nPlanning rules: Select stops based on user needs. Do not fabricate ticket prices or opening hours; mark unverified details as 'to be verified'. Use valid GFM Markdown tables (no blank lines between header and separator)."
+                        if _is_english_query(effective_message)
+                        else "\n" + HOSPITALITY_RULES + "\n规划约束：参考材料不是固定安排，以用户需求选择。没有官方票价证据时不得给门票金额（包括所谓参考票价）；营业、预约未知就写待核实。餐饮住宿仅列预算预留，不冒充实际报价。"
+                    )
                     async for kind, text in self.dify.stream_travel_workflow(
-                        message=effective_message + "\n" + HOSPITALITY_RULES + "\n规划约束：参考材料不是固定安排，以用户需求选择。没有官方票价证据时不得给门票金额（包括所谓参考票价）；营业、预约未知就写待核实。餐饮住宿仅列预算预留，不冒充实际报价。" + lang_rule,
+                        message=effective_message + rules_block + lang_rule,
                         session_id=session.id,
                         guest_id=request.guest_id or "",
                         village_id=village.id,

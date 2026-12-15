@@ -152,7 +152,9 @@ def remove_unsupported_ticket_prices(text):
     """No ticket quotes are provided by these discovery tools. Never label guesses as quotes."""
     lines = []
     for line in text.splitlines():
-        if re.search(r"门票|票价", line) and re.search(r"(?:\d[\d\s—–~～至\-/]*\s*元|[¥￥]\s*\d)", line):
+        if line.lstrip().startswith("|"):
+            lines.append(line)
+        elif re.search(r"门票|票价", line) and re.search(r"(?:\d[\d\s—–~～至\-/]*\s*元|[¥￥]\s*\d)", line):
             lines.append("- 门票价格：尚未从官方来源核实，请以景区最新公告为准；不能将未知票价当作免费。")
         else:
             lines.append(line)

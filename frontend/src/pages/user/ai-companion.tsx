@@ -358,6 +358,7 @@ function UserTextPart() {
 
 /** 规划中占位：转圈图标 + “正在为你规划旅行攻略…”（正文到达前显示）。 */
 function PlanningPlaceholder() {
+  const { locale } = useI18n()
   const actions = useContext(ChatActionsContext)
   const messageId = useAuiState((s) => s.message.id)
   const live = actions?.messages.find((m) => m.id === messageId)
@@ -368,7 +369,7 @@ function PlanningPlaceholder() {
   if (hasText || !streaming) return null
   return (
     <p className="text-muted-foreground flex items-center gap-2 text-sm">
-      <Loader2 className="size-4 animate-spin" /> 正在为你规划旅行攻略…
+      <Loader2 className="size-4 animate-spin" /> {locale === "en" ? "Planning your travel guide…" : "正在为你规划旅行攻略…"}
     </p>
   )
 }
@@ -1279,7 +1280,6 @@ export default function AiCompanionPage() {
             >
               <ThreadPrimitive.Empty>
                 <div className="mx-auto flex max-w-3xl flex-col items-center px-6 pb-6 text-center">
-                  <p className="text-muted-foreground text-sm">{site.site_name}智能助手</p>
                   <h2 className="mt-1 text-2xl font-semibold">今天想去哪里走走？</h2>
                   <p className="text-muted-foreground mt-3 max-w-xl text-sm leading-7">
                     说说你的旅行想法，例如：周末去东勤村玩一天，预算600元。我会为你生成可保存的攻略和专属地图。
