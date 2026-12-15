@@ -32,12 +32,13 @@ def _js_security_code(secret: str, content: str) -> str:
 
 @router.get("/js-security")
 def js_security():
-    """返回前端加载高德 JS API 所需的安全密钥（密钥本身不暴露，只返回计算结果）。"""
+    """返回前端加载高德 JS API 所需的 Key 与安全密钥。"""
     settings = get_settings()
     if not settings.js_api_secret:
-        return {"enabled": False}
+        return {"enabled": False, "js_key": settings.js_api_key or ""}
     return {
         "enabled": True,
+        "js_key": settings.js_api_key or "",
         "security_code": _js_security_code(settings.js_api_secret, settings.js_api_key),
     }
 

@@ -45,16 +45,18 @@ function loadAmap(): Promise<any> {
   if (loader) return loader
   loader = (async () => {
     let security = ""
+    let jsKey = JS_KEY
     try {
       const { data } = await api.get("/map/js-security")
-      if (data?.enabled) security = data.security_code
+      if (data?.enabled && data?.security_code) security = data.security_code
+      if (data?.js_key) jsKey = data.js_key
     } catch {
       /* 忽略：无安全密钥时仍尝试加载（生产需配置） */
     }
     if (security) window._AMapSecurityConfig = { securityJsCode: security }
     await new Promise<void>((resolve, reject) => {
       const script = document.createElement("script")
-      script.src = `https://webapi.amap.com/maps?v=2.0&key=${JS_KEY}`
+      script.src = `https://webapi.amap.com/maps?v=2.0&key=${jsKey}`
       script.onload = () => resolve()
       script.onerror = () => reject(new Error("高德 JS API 加载失败"))
       document.head.appendChild(script)

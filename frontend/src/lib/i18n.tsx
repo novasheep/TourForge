@@ -590,6 +590,22 @@ const ZH_TO_EN: Record<string, string> = {
   "北京市 · 东城区 · 中轴线核心区": "Beijing · Dongcheng · Central Axis",
   "罗田村": "Luotian Ancient Village",
   "江西省 · 南昌市 · 安义县 · 石鼻镇": "Jiangxi · Nanchang · Anyi · Shibi Town",
+  // Itinerary Detail, My Itineraries & Itinerary Card
+  "返回我的行程": "Back to My Itineraries",
+  "编辑行程": "Edit Itinerary",
+  "已生成专属地图": "Map Ready",
+  "展开全文": "Show Full Guide",
+  "收起全文": "Collapse Guide",
+  "游览时长": "Duration",
+  "地图点位": "Map Stops",
+  "费用待核实": "Cost TBD",
+  "景点": "Attraction",
+  "交通耗时待查询": "Transit time pending",
+  "攻略已保存": "Guide Saved",
+  "地图已就绪": "Map Ready",
+  "行程预览": "Itinerary Preview",
+  "重新生成专属旅行地图": "Regenerate Travel Map",
+  "高德地图加载失败": "Failed to load Amap",
 }
 
 const REGEX_ZH_TO_EN: [RegExp, (...args: string[]) => string][] = [
