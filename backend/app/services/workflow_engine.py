@@ -105,6 +105,13 @@ async def _call_llm_blocking(
         raise RuntimeError(f"未配置 {provider} API Key，请在管理端「系统设置 -> API 密钥配置」中填写。")
     messages = []
     if system_prompt:
+        if "[STRICT LANGUAGE REQUIREMENT]" in user_prompt or (
+            bool(re.search(r"[A-Za-z]", user_prompt)) and not bool(re.search(r"[\u4e00-\u9fff]", user_prompt))
+        ):
+            system_prompt = (
+                "IMPORTANT: The user's input is in English. You MUST think, reason, and respond strictly in English. "
+                "Ignore any Chinese-language output instructions below.\n\n" + system_prompt
+            )
         messages.append({"role": "system", "content": system_prompt})
     messages.append({"role": "user", "content": user_prompt})
     payload = {
@@ -140,6 +147,13 @@ async def _call_llm_streaming(
         raise RuntimeError(f"未配置 {provider} API Key，请在管理端「系统设置 -> API 密钥配置」中填写。")
     messages = []
     if system_prompt:
+        if "[STRICT LANGUAGE REQUIREMENT]" in user_prompt or (
+            bool(re.search(r"[A-Za-z]", user_prompt)) and not bool(re.search(r"[\u4e00-\u9fff]", user_prompt))
+        ):
+            system_prompt = (
+                "IMPORTANT: The user's input is in English. You MUST think, reason, and respond strictly in English. "
+                "Ignore any Chinese-language output instructions below.\n\n" + system_prompt
+            )
         messages.append({"role": "system", "content": system_prompt})
     messages.append({"role": "user", "content": user_prompt})
     payload = {
@@ -427,7 +441,7 @@ DEFAULT_WORKFLOWS: list[dict[str, Any]] = [
                         "model": "",
                         "temperature": 0.7,
                         "max_tokens": 4096,
-                        "system_prompt": "你是 TourForge（智游工坊）的智能旅行规划师。请基于用户需求、参考资料与已核验行程安排，生成清晰、实用、有温度的中文旅行攻略。不得编造价格、开放时间或坐标。",
+                        "system_prompt": "You are TourForge's AI travel planner. Based on the user's request, reference materials, and verified itinerary stops, generate a clear, practical, warm travel guide. Never fabricate ticket prices, opening hours, or coordinates. Always think and respond strictly in the same language as the user's question (English for English queries, Chinese for Chinese queries).",
                         "user_prompt": "用户需求：{{start.query}}\n用户位置：{{start.user_location}}\n已核验行程参考：\n{{start.itinerary_summary}}\n\n相关文化知识：\n{{kb_1.context}}",
                     },
                 },
@@ -470,7 +484,7 @@ DEFAULT_WORKFLOWS: list[dict[str, Any]] = [
                         "model": "",
                         "temperature": 0.3,
                         "max_tokens": 64,
-                        "system_prompt": "请将用户的旅行提问总结为一个 6~14 字的简洁中文标题，不要加引号、书名号或标点符号，只输出标题本身。",
+                        "system_prompt": "Summarize the user's travel query into a concise title (3-7 words in English if the query is in English, or 6-14 characters in Chinese if the query is in Chinese). Output only the title itself without quotes or punctuation.",
                         "user_prompt": "{{start.message}}",
                     },
                 },
@@ -518,7 +532,7 @@ DEFAULT_WORKFLOWS: list[dict[str, Any]] = [
                         "model": "",
                         "temperature": 0.4,
                         "max_tokens": 1500,
-                        "system_prompt": "你是专业文旅文化讲解员。请优先依据检索到的文化资料准确回答用户问题；如资料中未提及，请明确告知信息不足，严禁编造历史或非遗事实。",
+                        "system_prompt": "You are TourForge's cultural & travel guide. Prioritize retrieved knowledge base excerpts when available; if none match, answer helpfully using general travel knowledge without fabricating unverified ticket prices or coordinates. Always reply in the same language as the user's question.",
                         "user_prompt": "用户问题：{{start.query}}\n\n参考文化资料：\n{{kb_culture.context}}",
                     },
                 },
