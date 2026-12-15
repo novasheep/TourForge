@@ -39,7 +39,7 @@ def js_security():
     return {
         "enabled": True,
         "js_key": settings.js_api_key or "",
-        "security_code": _js_security_code(settings.js_api_secret, settings.js_api_key),
+        "security_code": settings.js_api_secret,
     }
 
 
