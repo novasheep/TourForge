@@ -622,13 +622,19 @@ class XiangjianAgent:
 
     def _needs_itinerary(self, message: str) -> bool:
         text = (message or "").strip()
+        lower = text.lower()
         keywords = [
             "行程", "攻略", "怎么玩", "旅游", "游玩", "旅行", "规划", "路线", "出游",
             "度假", "逛", "玩一天", "一日游", "两日游", "三日游", "两天", "三天", "几天",
             "推荐", "安排", "目的地", "古村", "古镇", "村落", "乡村", "景点", "拍照", "美食",
             "附近", "周边", "周末", "人流量", "比较火", "小众", "避开人", "本地游", "自驾",
         ]
-        if any(keyword in text for keyword in keywords):
+        en_keywords = [
+            "guide", "itinerary", "trip", "travel", "tour", "weekend", "one-day", "two-day",
+            "three-day", "day trip", "days in", "plan", "route", "vacation", "holiday",
+            "sightseeing", "visit", "attractions", "places to", "things to do",
+        ]
+        if any(keyword in text for keyword in keywords) or any(keyword in lower for keyword in en_keywords):
             return True
         # 上一轮刚追问过天数/人数，本轮很可能是补充信息（如「4 天 2 人」），继续按规划处理。
         if (self._pending_trip_info or {}).get("destination"):
@@ -736,7 +742,12 @@ class XiangjianAgent:
 def _mentions_days(text: str) -> bool:
     """是否明确提到了出行天数/时长。"""
     t = text or ""
+    low = t.lower()
     if re.search(r"[0-9一二两三四五六七八九十]+ ?天", t):
+        return True
+    if re.search(r"\b(\d+|one|two|three|four|five|six|seven|half)[-\s]?days?\b", low):
+        return True
+    if any(w in low for w in ("weekend", "day trip", "overnight", "full day")):
         return True
     return any(
         w in t for w in ("一天", "半天", "一日", "两日", "二日", "三日", "一日游", "两日游", "三日游",
@@ -747,7 +758,12 @@ def _mentions_days(text: str) -> bool:
 def _mentions_people(text: str) -> bool:
     """是否明确提到了出行人数。"""
     t = text or ""
+    low = t.lower()
     if re.search(r"[0-9一二两三四五六七八九十]+\s*(个|人|位|名)", t):
+        return True
+    if re.search(r"\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(people|persons?|travelers?|adults?|guests?|friends?)\b", low):
+        return True
+    if any(w in low for w in ("couple", "solo", "family", "for two", "for 2", "for three", "for 3", "for four", "for 4")):
         return True
     return any(w in t for w in ("亲子", "一家", "情侣", "双人", "独自", "一个人", "两个人", "三人", "四人",
                                  "两人", "同行", "带孩子", "带娃", "一家三口"))
