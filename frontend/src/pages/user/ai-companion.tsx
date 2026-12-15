@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
+import { useI18n } from "@/lib/i18n"
 import {
   AssistantRuntimeProvider,
   ComposerPrimitive,
@@ -145,6 +146,8 @@ function convertMessage(message: UiMessage): ThreadMessageLike {
 
 /** 思考过程：流式实时打印，思考结束后自动折叠（可手动展开回看）。 */
 function ReasoningPart() {
+  const { locale } = useI18n()
+  const isEn = locale === "en"
   const actions = useContext(ChatActionsContext)
   const messageId = useAuiState((s) => s.message.id)
   const live = actions?.messages.find((m) => m.id === messageId)
@@ -168,12 +171,12 @@ function ReasoningPart() {
         className="text-muted-foreground hover:text-foreground flex items-center gap-1.5 text-xs font-medium"
       >
         {streaming ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
-        {streaming ? "大模型正在思考…" : "思考过程"}
+        {streaming ? (isEn ? "Thinking…" : "大模型正在思考…") : (isEn ? "Thought Process" : "思考过程")}
         <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} />
       </button>
       {open && (
         <div className="mt-1.5 rounded-md border-l-[3px] border-border bg-muted px-3 py-2 text-[13px] leading-6 whitespace-pre-wrap text-muted-foreground">
-          {stripComments(text) || "正在连接大模型…"}
+          {stripComments(text) || (isEn ? "Connecting to model…" : "正在连接大模型…")}
         </div>
       )}
     </div>
@@ -592,6 +595,7 @@ export default function AiCompanionPage() {
   const { auth } = useAuth()
   const activeSessionKey = `xj_react_active_session:${auth?.userId ?? auth?.username}`
   const site = useSiteConfig()
+  const { locale } = useI18n()
   const { className: spaceThemeClass, style: spaceThemeStyle } = useSpaceRoot()
   const [sessions, setSessions] = useState<ChatSession[]>([])
   const [sessionId, setSessionId] = useState<number | undefined>(undefined)
@@ -1383,7 +1387,9 @@ export default function AiCompanionPage() {
                   </div>
                 </ComposerPrimitive.Root>
                 <p className="text-muted-foreground mx-auto mt-2 max-w-3xl text-center text-xs">
-                  {site.site_name}可能会出错，请核对重要信息。
+                  {locale === "en"
+                    ? `${site.site_name} can make mistakes. Please verify important travel info.`
+                    : `${site.site_name}可能会出错，请核对重要信息。`}
                 </p>
               </div>
           </ThreadPrimitive.Root>

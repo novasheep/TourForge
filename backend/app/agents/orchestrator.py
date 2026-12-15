@@ -365,8 +365,9 @@ class XiangjianAgent:
                     if poi_context else "暂无高德 POI 候选；仍须围绕用户明确目的地生成完整攻略，不得转成资料不足回复。"
                 )
                 if self.dify.workflow_enabled():
+                    lang_rule = _language_directive(effective_message)
                     async for kind, text in self.dify.stream_travel_workflow(
-                        message=effective_message + "\n" + HOSPITALITY_RULES + "\n规划约束：参考材料不是固定安排，以用户需求选择。没有官方票价证据时不得给门票金额（包括所谓参考票价）；营业、预约未知就写待核实。餐饮住宿仅列预算预留，不冒充实际报价。",
+                        message=effective_message + "\n" + HOSPITALITY_RULES + "\n规划约束：参考材料不是固定安排，以用户需求选择。没有官方票价证据时不得给门票金额（包括所谓参考票价）；营业、预约未知就写待核实。餐饮住宿仅列预算预留，不冒充实际报价。" + lang_rule,
                         session_id=session.id,
                         guest_id=request.guest_id or "",
                         village_id=0,
@@ -432,8 +433,9 @@ class XiangjianAgent:
                 itinerary_id = itinerary.id
 
                 if self.dify.workflow_enabled():
+                    lang_rule = _language_directive(effective_message)
                     async for kind, text in self.dify.stream_travel_workflow(
-                        message=effective_message + "\n" + HOSPITALITY_RULES + "\n规划约束：参考材料不是固定安排，以用户需求选择。没有官方票价证据时不得给门票金额（包括所谓参考票价）；营业、预约未知就写待核实。餐饮住宿仅列预算预留，不冒充实际报价。",
+                        message=effective_message + "\n" + HOSPITALITY_RULES + "\n规划约束：参考材料不是固定安排，以用户需求选择。没有官方票价证据时不得给门票金额（包括所谓参考票价）；营业、预约未知就写待核实。餐饮住宿仅列预算预留，不冒充实际报价。" + lang_rule,
                         session_id=session.id,
                         guest_id=request.guest_id or "",
                         village_id=village.id,
@@ -497,11 +499,16 @@ class XiangjianAgent:
             post_refs = await verify_generated_places(extracted_stops)
             existing_urls = {ref.get("url") for ref in evidence_refs}
             evidence_refs.extend(ref for ref in post_refs if ref["url"] not in existing_urls)
-            footer = "\n\n### 参考来源\n"
+            is_en = _is_english_query(effective_message)
+            footer = "\n\n### References\n" if is_en else "\n\n### 参考来源\n"
             if evidence_refs:
-                footer += "以下为本次检索参考，并非逐句核验结论；票价和开放状态以官方最新信息为准。\n"
+                footer += (
+                    "The following references were retrieved for this guide; ticket prices and opening hours are subject to official announcements.\n"
+                    if is_en
+                    else "以下为本次检索参考，并非逐句核验结论；票价和开放状态以官方最新信息为准。\n"
+                )
                 for ref in evidence_refs:
-                    label = "知识库" if ref.get("kind") == "rag" else "网络检索"
+                    label = ("Knowledge Base" if ref.get("kind") == "rag" else "Web Search") if is_en else ("知识库" if ref.get("kind") == "rag" else "网络检索")
                     title = str(ref["title"]).replace("[", "").replace("]", "")
                     footer += f"- [{title}]({ref['url']}) · {label}\n" if ref.get("url") else f"- {title} · {label}\n"
             else:
@@ -737,6 +744,23 @@ class XiangjianAgent:
         """剥离推理模型输出的 <think>...</think> 思考块。"""
         cleaned = re.sub(r"<think(?:ing)?>.*?</think(?:ing)?>", "", text, flags=re.S | re.I)
         return cleaned.strip()
+
+
+def _is_english_query(text: str) -> bool:
+    """判断用户输入是否以英文为主（包含英文字母且不含中文字符）。"""
+    t = (text or "").strip()
+    return bool(re.search(r"[A-Za-z]", t)) and not bool(re.search(r"[\u4e00-\u9fff]", t))
+
+
+def _language_directive(text: str) -> str:
+    """根据用户提问语言生成严格的思考与输出语言指令。"""
+    if _is_english_query(text):
+        return (
+            "\n\n[STRICT LANGUAGE REQUIREMENT] The user's question is in English. "
+            "You MUST conduct BOTH your internal thinking/reasoning process AND your entire final travel guide strictly in English "
+            "(all headings, bullet points, tips, and explanations in English). Do NOT reply in Chinese."
+        )
+    return "\n\n[语言要求] 用户使用中文提问，请全程使用中文进行思考与攻略输出。"
 
 
 def _mentions_days(text: str) -> bool:
