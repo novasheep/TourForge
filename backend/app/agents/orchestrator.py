@@ -400,6 +400,8 @@ class XiangjianAgent:
                     async for kind, text in self.llm.stream_reference_guide(
                         destination_term, intent, poi_candidates=poi_candidates
                     ):
+                        if kind == "answer" and text:
+                            buffer.append(text)
                         for event in emit([(kind, text)]):
                             yield event
                 if not buffer:
@@ -494,6 +496,8 @@ class XiangjianAgent:
                             extracted_stops.extend(consume_guide(text))
                 if not buffer:
                     async for kind, text in self.llm.stream_reference_guide(destination_term, intent):
+                        if kind == "answer" and text:
+                            buffer.append(text)
                         for event in emit([(kind, text)]):
                             yield event
                     if not buffer:
