@@ -516,30 +516,53 @@ class LlmService:
             f"- {item.get('name')}｜{item.get('address') or item.get('district') or destination}"
             for item in (poi_candidates or [])[:10]
         ) or "（本次没有获取到高德候选点；可依据目的地常识规划，但不要虚构具体营业时间、票价或交通时刻）"
-        messages = [
-            {"role": "system", "content": (
-                "你是资深旅行规划师。以用户本次需求为最高优先级；高德 POI 候选只是实时地点参考，"
-                "不是固定推荐清单。按地理邻近性组织每日路线，避免一天东西两头来回奔波。"
-                "输出完整且可执行的中文攻略，不得只给几句概述或反问。不得编造营业时间、票价、交通时刻；"
-                "没有官方证据时门票价格写待核实，不能编造参考票价；餐饮住宿可列预算预留并明确不是实际报价。攻略正文结束后必须附上 ===STOPS=== 结构化点位区块，"
-                "格式为 DayN | 时间 | 类型 | 地点名 | 省 | 市 | 区县 | 镇街 | 可检索地点名 | 是/否 | 推荐理由，"
-                "只把实际安排的地点写入点位区块，行政区不确定时留空，不要伪造坐标。"
-            )},
-            {"role": "user", "content": (
-                f"用户需求：{intent.get('message') or ''}\n目的地：{destination}；天数：{days}；人数：{people}；"
-                f"预算：{budget} 元；偏好：{interests}。\n高德实时地点候选（仅供筛选，不要求全部使用）：\n{poi_context}\n参考证据（只作参考，以用户需求为准）：{intent.get('evidence_context', '')}"
-            )},
-            {
-                "role": "user",
-                "content": (
-                    "请直接生成旅行攻略，包含概览、逐日分时段安排（每站游览时长、相邻点交通建议、费用估算）、"
-                    "每日路线顺序理由、预算拆分（交通/门票/餐饮/住宿等适用项）、备选方案和出行提醒。"
-                    "如果用户没有提供天数，可按需求选合理天数并说明假设；预算不足时优先给出可执行的节省方案。"
-                "建议各日集中在相邻片区，避免过度紧凑。按实际到离时间安排适用的早餐、午餐、晚餐与过夜住宿；"
-                "遵守参考证据里的餐饮住宿约束和商户名单，不能把预算预留冒充报价。完整输出正文后再追加结构化点位区块。"
-                ),
-            },
-        ]
+        user_msg = str(intent.get("message") or "")
+        is_en = bool(re.search(r"[A-Za-z]", user_msg)) and not bool(re.search(r"[\u4e00-\u9fff]", user_msg))
+        if is_en:
+            messages = [
+                {"role": "system", "content": (
+                    "You are an expert TourForge travel planner. Prioritize the user's request above all else. "
+                    "CRITICAL: The user's request is in English. You MUST conduct BOTH your internal thinking/reasoning AND your ENTIRE final travel guide strictly in English "
+                    "(translate any Chinese POI names or reference snippets into natural English, optionally with original Chinese in parentheses). "
+                    "Never output Chinese headings or prose. Organize stops by geographic proximity. "
+                    "Output a complete, actionable travel guide. Never fabricate ticket prices, opening hours, or transit schedules; mark unverified ticket prices as 'to be verified'. "
+                    "If using Markdown tables, use valid GFM syntax with no blank lines between header, separator, and rows. "
+                    "After the guide body, append a ===STOPS=== structured block with lines in format: "
+                    "DayN | Time | Type | Place Name | Province | City | District | Town | Searchable Place Name | Yes/No | Reason "
+                    "and close with ===END===."
+                )},
+                {"role": "user", "content": (
+                    f"User request: {user_msg}\nDestination: {destination}; Days: {days}; Travelers: {people}; "
+                    f"Budget: {budget} CNY; Interests: {interests}.\n"
+                    f"Amap live POI candidates (reference only, do not force all):\n{poi_context}\n"
+                    f"Reference evidence (optional context):\n{intent.get('evidence_context', '')}"
+                )},
+            ]
+        else:
+            messages = [
+                {"role": "system", "content": (
+                    "你是资深旅行规划师。以用户本次需求为最高优先级；高德 POI 候选只是实时地点参考，"
+                    "不是固定推荐清单。按地理邻近性组织每日路线，避免一天东西两头来回奔波。"
+                    "输出完整且可执行的中文攻略，不得只给几句概述或反问。不得编造营业时间、票价、交通时刻；"
+                    "没有官方证据时门票价格写待核实，不能编造参考票价；餐饮住宿可列预算预留并明确不是实际报价。攻略正文结束后必须附上 ===STOPS=== 结构化点位区块，"
+                    "格式为 DayN | 时间 | 类型 | 地点名 | 省 | 市 | 区县 | 镇街 | 可检索地点名 | 是/否 | 推荐理由，"
+                    "只把实际安排的地点写入点位区块，行政区不确定时留空，不要伪造坐标。"
+                )},
+                {"role": "user", "content": (
+                    f"用户需求：{user_msg}\n目的地：{destination}；天数：{days}；人数：{people}；"
+                    f"预算：{budget} 元；偏好：{interests}。\n高德实时地点候选（仅供筛选，不要求全部使用）：\n{poi_context}\n参考证据（只作参考，以用户需求为准）：{intent.get('evidence_context', '')}"
+                )},
+                {
+                    "role": "user",
+                    "content": (
+                        "请直接生成旅行攻略，包含概览、逐日分时段安排（每站游览时长、相邻点交通建议、费用估算）、"
+                        "每日路线顺序理由、预算拆分（交通/门票/餐饮/住宿等适用项）、备选方案和出行提醒。"
+                        "如果用户没有提供天数，可按需求选合理天数并说明假设；预算不足时优先给出可执行的节省方案。"
+                        "建议各日集中在相邻片区，避免过度紧凑。按实际到离时间安排适用的早餐、午餐、晚餐与过夜住宿；"
+                        "遵守参考证据里的餐饮住宿约束和商户名单，不能把预算预留冒充报价。完整输出正文后再追加结构化点位区块。"
+                    ),
+                },
+            ]
         payload = {"model": self.settings.deepseek_model, "messages": messages, "temperature": 0.6, "max_tokens": 16000, "stream": True}
         async for kind, text in self._stream_chat(payload):
             yield (kind, text)
