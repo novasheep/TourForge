@@ -49,6 +49,14 @@
 | :---: | :---: |
 | ![本地知识库](docs/assets/screenshots/knowledge-base.png) | ![密钥配置中心](docs/assets/screenshots/settings-secrets.jpg) |
 
+| AI 旅伴智能规划（双语自适应） | 一键生成专属行程地图 |
+| :---: | :---: |
+| ![AI 旅伴](docs/assets/screenshots/ai-companion.jpg) | ![专属行程地图](docs/assets/screenshots/travel-map.jpg) |
+
+| 个人中心与行程资产 | 会话记忆与旅行画像管理 |
+| :---: | :---: |
+| ![个人中心](docs/assets/screenshots/user-profile.png) | ![会话记忆](docs/assets/screenshots/chat-memory.png) |
+
 ---
 
 ## 🚀 快速开始

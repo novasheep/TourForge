@@ -49,6 +49,14 @@
 | :---: | :---: |
 | ![Knowledge Base](docs/assets/screenshots/knowledge-base.png) | ![Secret Config](docs/assets/screenshots/settings-secrets.jpg) |
 
+| AI Travel Companion (Bilingual) | Interactive Amap Travel Map |
+| :---: | :---: |
+| ![AI Companion](docs/assets/screenshots/ai-companion.jpg) | ![Travel Map](docs/assets/screenshots/travel-map.jpg) |
+
+| User Center & Profile | Chat Memory & Travel Profile |
+| :---: | :---: |
+| ![User Profile](docs/assets/screenshots/user-profile.png) | ![Chat Memory](docs/assets/screenshots/chat-memory.png) |
+
 ---
 
 ## 🏗️ Architecture
