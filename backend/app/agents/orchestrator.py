@@ -400,20 +400,43 @@ class XiangjianAgent:
                 if not buffer:
                     days = intent.get("days", 1)
                     people = intent.get("people", 2)
-                    lines = [
-                        f"### {destination_term} {days} 日参考行程框架（{people} 人）\n",
-                        f"已为你检索到「{destination_term}」的相关公开参考资料（见下方参考来源）。\n",
-                    ]
-                    if poi_candidates:
-                        lines.append("**推荐关注点位（高德 POI 候选）：**")
-                        for idx, p in enumerate(poi_candidates[:5], 1):
-                            lines.append(f"{idx}. **{p.get('name', '')}** — {p.get('address') or destination_term}")
-                        lines.append("")
+                    is_en = _is_english_query(effective_message)
+                    if is_en:
+                        lines = [
+                            f"### {destination_term} {days}-Day Itinerary Outline ({people} Travelers)\n",
+                            f"Retrieved public references for **{destination_term}** (see References below).\n",
+                        ]
+                        if poi_candidates:
+                            lines.append("**Recommended Stops (Amap POI Candidates):**")
+                            for idx, p in enumerate(poi_candidates[:5], 1):
+                                lines.append(f"{idx}. **{p.get('name', '')}** — {p.get('address') or destination_term}")
+                            lines.append("")
+                        else:
+                            lines.append("- **Morning**: Arrive at the main entrance and explore key cultural landmarks.")
+                            lines.append("- **Noon**: Enjoy local dining near the scenic area and take a short break.")
+                            lines.append("- **Afternoon**: Stroll through the core waterfront/historic district for photography.\n")
+                        if not self.llm.enabled():
+                            lines.append("> Note: No LLM API key is configured yet. Configure a DeepSeek or OpenAI-compatible key in **Admin → System Settings → API Keys & Provider Configuration** (or `.env`) to enable full AI-generated guides.")
+                        else:
+                            lines.append("> Note: The LLM service timed out or was temporarily unavailable for this turn. Please retry to generate the full AI guide.")
                     else:
-                        lines.append("- **上午**：抵达核心景区入口，游览主要文化地标与展馆。")
-                        lines.append("- **中午**：在景区周边品尝当地特色餐饮，适当休整。")
-                        lines.append("- **下午**：漫步核心街区/水景片区，体验特色文创与拍照打卡。\n")
-                    lines.append("> 提示：当前尚未配置大模型 API Key，以上为基础行程框架。管理员前往「管理后台 → 系统设置 → API 密钥与外部服务配置」填入 DeepSeek / OpenAI 兼容密钥后，即可由内置 AI 工作流实时生成深度定制攻略。")
+                        lines = [
+                            f"### {destination_term} {days} 日参考行程框架（{people} 人）\n",
+                            f"已为你检索到「{destination_term}」的相关公开参考资料（见下方参考来源）。\n",
+                        ]
+                        if poi_candidates:
+                            lines.append("**推荐关注点位（高德 POI 候选）：**")
+                            for idx, p in enumerate(poi_candidates[:5], 1):
+                                lines.append(f"{idx}. **{p.get('name', '')}** — {p.get('address') or destination_term}")
+                            lines.append("")
+                        else:
+                            lines.append("- **上午**：抵达核心景区入口，游览主要文化地标与展馆。")
+                            lines.append("- **中午**：在景区周边品尝当地特色餐饮，适当休整。")
+                            lines.append("- **下午**：漫步核心街区/水景片区，体验特色文创与拍照打卡。\n")
+                        if not self.llm.enabled():
+                            lines.append("> 提示：当前尚未配置大模型 API Key，以上为基础行程框架。管理员前往「管理后台 → 系统设置 → API 密钥与外部服务配置」（或在 `.env` 中配置）填入 DeepSeek / OpenAI 兼容密钥后，即可由内置 AI 工作流实时生成深度定制攻略。")
+                        else:
+                            lines.append("> 提示：大模型接口本次响应超时或暂时不可用，已先展示基础行程框架，请点击重试生成完整攻略。")
                     fallback_text = "\n".join(lines)
                     buffer.append(fallback_text)
                     yield {"type": "delta", "text": fallback_text}
